@@ -1,0 +1,37 @@
+{
+  "name": "ZTF25aceopyo",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 10.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.7356019539841397,
+  "t_sd": 2.3293025753103103,
+  "w_mean": 0.5803404566605098,
+  "w_sd": 0.07822340603837837,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 29.85891005054569,
+  "n": 13,
+  "AIC": -47.71782010109138,
+  "BIC": -44.32812395632216,
+  "params": {
+    ".mean_function.c": [
+      0.08483983454295531,
+      0.22508879698647843
+    ],
+    ".kernel.kernels[0].variance": 0.020952350475186426,
+    ".kernel.kernels[0].lengthscales": 0.4300848027614832,
+    ".kernel.kernels[1].variance": 0.020952350475182516,
+    ".kernel.kernels[1].lengthscales": 1.9175846156124454,
+    ".likelihood.variance": 0.00027532162114693996
+  }
+}

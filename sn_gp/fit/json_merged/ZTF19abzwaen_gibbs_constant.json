@@ -1,0 +1,40 @@
+{
+  "name": "ZTF19abzwaen",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 18.47336345561357,
+  "t_sd": 12.570887661947578,
+  "w_mean": 0.5786146604087602,
+  "w_sd": 0.07861270821341385,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 134.9573752936081,
+  "n": 43,
+  "AIC": -253.9147505872162,
+  "BIC": -239.8251496616677,
+  "params": {
+    ".mean_function.c": [
+      0.06163984666124911,
+      0.15041766798360134
+    ],
+    ".kernel.kernels[0].base.variance": 0.07070914891718386,
+    ".kernel.kernels[0].base.l_min": 0.43858994105076843,
+    ".kernel.kernels[0].base.l_relax": 11.242262697595697,
+    ".kernel.kernels[0].base.width": 22.32253472677385,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.07070914890884658,
+    ".kernel.kernels[1].lengthscales": 1.9080884428098763,
+    ".likelihood.variance": 1.0092850750140196e-05
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "ZTF18aczcumi",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.9030301100574434,
+  "t_sd": 5.095049420549312,
+  "w_mean": 0.6421814890148709,
+  "w_sd": 1.0,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 7,
+  "lnL": 30.381925984905653,
+  "n": 10,
+  "AIC": -46.763851969811306,
+  "BIC": -44.64575631885299,
+  "params": {
+    ".mean_function.c": [
+      0.08236905368830325
+    ],
+    ".kernel.kernels[0].base.variance": 0.014084673535083506,
+    ".kernel.kernels[0].base.l_min": 0.3970344164267533,
+    ".kernel.kernels[0].base.l_relax": 15.228791164533312,
+    ".kernel.kernels[0].base.width": 11.43364573990621,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.01408467353512512,
+    ".kernel.kernels[1].lengthscales": 0.15,
+    ".likelihood.variance": 6.219435836404973e-05
+  }
+}

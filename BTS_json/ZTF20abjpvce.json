@@ -25117,52 +25117,6 @@
     },
     {
       "obj_id": "ZTF20abjpvce",
-      "ra": 225.3369863,
-      "dec": 65.5042528,
-      "filter": "ztfg",
-      "mjd": 59066.30086810002,
-      "snr": 2.6512992446492976,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 1683047,
-      "altdata": null,
-      "created_at": "2020-11-04T21:38:11.512592",
-      "groups": [
-        {
-          "id": 22,
-          "name": "yssharma",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 37,
-          "name": "andytzanidakis",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.772199630737305,
-      "magerr": 0.40951099991798395,
-      "magsys": "ab",
-      "limiting_mag": 19.22480010986328
-    },
-    {
-      "obj_id": "ZTF20abjpvce",
       "ra": null,
       "dec": null,
       "filter": "ztfg",
@@ -25204,6 +25158,52 @@
       ],
       "mag": null,
       "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 19.22480010986328
+    },
+    {
+      "obj_id": "ZTF20abjpvce",
+      "ra": 225.3369863,
+      "dec": 65.5042528,
+      "filter": "ztfg",
+      "mjd": 59066.30086810002,
+      "snr": 2.6512992446492976,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "",
+      "id": 1683047,
+      "altdata": null,
+      "created_at": "2020-11-04T21:38:11.512592",
+      "groups": [
+        {
+          "id": 22,
+          "name": "yssharma",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 37,
+          "name": "andytzanidakis",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 41,
+          "name": "Redshift Completeness Factor",
+          "nickname": "rcf",
+          "single_user_group": false
+        },
+        {
+          "id": 43,
+          "name": "Census of the Local Universe Caltech",
+          "nickname": "clu",
+          "single_user_group": false
+        }
+      ],
+      "mag": 19.772199630737305,
+      "magerr": 0.40951099991798395,
       "magsys": "ab",
       "limiting_mag": 19.22480010986328
     },
@@ -34406,5 +34406,5 @@
       "limiting_mag": 20.19610023498535
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

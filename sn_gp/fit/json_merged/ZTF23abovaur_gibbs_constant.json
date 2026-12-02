@@ -1,0 +1,42 @@
+{
+  "name": "ZTF23abovaur",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 32.02509198240059,
+  "t_sd": 28.655833086351656,
+  "w_mean": 0.5921123022908131,
+  "w_sd": 0.10559003463889725,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 71.36145839479806,
+  "n": 40,
+  "AIC": -124.72291678959613,
+  "BIC": -109.5230017025707,
+  "params": {
+    ".mean_function.c": [
+      0.08284559707596034,
+      0.14315173880837484,
+      0.24924867162612022
+    ],
+    ".kernel.kernels[0].base.variance": 0.08760145808979435,
+    ".kernel.kernels[0].base.l_min": 0.3836186671887766,
+    ".kernel.kernels[0].base.l_relax": 4.281905478748034e-05,
+    ".kernel.kernels[0].base.width": 77.99456777134885,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.0876014580896935,
+    ".kernel.kernels[1].lengthscales": 1.4205886049093406,
+    ".likelihood.variance": 0.00031628324636305885
+  }
+}

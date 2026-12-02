@@ -1,0 +1,38 @@
+{
+  "name": "ZTF21abimeun",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.4378363283893642,
+  "t_sd": 5.857365661572516,
+  "w_mean": 0.642181489014871,
+  "w_sd": 1.1102230246251565e-16,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 7,
+  "lnL": 19.3427881953604,
+  "n": 7,
+  "AIC": -24.685576390720797,
+  "BIC": -25.064205347333605,
+  "params": {
+    ".mean_function.c": [
+      0.12390648906049687
+    ],
+    ".kernel.kernels[0].base.variance": 0.01636644876243678,
+    ".kernel.kernels[0].base.l_min": 0.14349665171200232,
+    ".kernel.kernels[0].base.l_relax": 6.213303916142452,
+    ".kernel.kernels[0].base.width": 34.24505929943814,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.016366448759940675,
+    ".kernel.kernels[1].lengthscales": 1351079888211148.8,
+    ".likelihood.variance": 1e-06
+  }
+}

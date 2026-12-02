@@ -1,0 +1,37 @@
+{
+  "name": "ZTF26absslfr",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 7.546773965336952,
+  "t_sd": 18.517197778341902,
+  "w_mean": 0.6958586763610262,
+  "w_sd": 0.07044243263640546,
+  "free_lambda": false,
+  "bands": [
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 6,
+  "lnL": 506.3797087654199,
+  "n": 147,
+  "AIC": -1000.7594175308398,
+  "BIC": -982.8168220101674,
+  "params": {
+    ".mean_function.c": [
+      0.06668549502700662,
+      0.05840253154567769
+    ],
+    ".kernel.kernels[0].variance": 0.021014181395235646,
+    ".kernel.kernels[0].lengthscales": 0.7941575614783597,
+    ".kernel.kernels[1].variance": 0.021014181394967413,
+    ".kernel.kernels[1].lengthscales": 2.129398352470841,
+    ".likelihood.variance": 3.797172871435721e-05
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "ZTF19abdoior",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 97.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 9.082297628657617,
+  "t_sd": 17.305818306451734,
+  "w_mean": 0.5655490758067311,
+  "w_sd": 0.09398283242607967,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 928.4426507876985,
+  "n": 301,
+  "AIC": -1838.885301575397,
+  "BIC": -1805.521309192657,
+  "params": {
+    ".mean_function.c": [
+      0.017224182447919296,
+      0.03777538880460605,
+      0.04799969572965084
+    ],
+    ".kernel.kernels[0].base.variance": 0.04370613835038852,
+    ".kernel.kernels[0].base.l_min": 0.5939561072308271,
+    ".kernel.kernels[0].base.l_relax": 14.1940942808363,
+    ".kernel.kernels[0].base.width": 14.30807567863323,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.04370613835919817,
+    ".kernel.kernels[1].lengthscales": 1.5960361709462152,
+    ".likelihood.variance": 8.826917455251798e-05
+  }
+}

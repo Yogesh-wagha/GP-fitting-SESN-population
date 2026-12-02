@@ -1,0 +1,40 @@
+{
+  "name": "ZTF19aailsge",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 31.80293003008701,
+  "t_sd": 40.54477457665196,
+  "w_mean": 0.5939454837784691,
+  "w_sd": 0.0736817150726989,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 53.99093371222828,
+  "n": 20,
+  "AIC": -91.98186742445657,
+  "BIC": -84.01600923602464,
+  "params": {
+    ".mean_function.c": [
+      0.022256700057892678,
+      0.04712017138314185
+    ],
+    ".kernel.kernels[0].base.variance": 0.028810737656725465,
+    ".kernel.kernels[0].base.l_min": 0.23853708434396498,
+    ".kernel.kernels[0].base.l_relax": 14.63111792253313,
+    ".kernel.kernels[0].base.width": 12.998010219294821,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.028810737656630298,
+    ".kernel.kernels[1].lengthscales": 2.0357832313213775,
+    ".likelihood.variance": 1.2855126554357613e-05
+  }
+}

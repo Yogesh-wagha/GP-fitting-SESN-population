@@ -3,8 +3,9 @@
   "kernel": "matern32",
   "mean": "constant",
   "bands_mode": "gri",
-  "left": null,
-  "right": null,
+  "merge_surveys": false,
+  "left": 50.0,
+  "right": 150.0,
   "gap_l": null,
   "gap_r": null,
   "cp_days": null,
@@ -18,19 +19,19 @@
     "ztfr"
   ],
   "k": 6,
-  "lnL": 102.96938467931426,
+  "lnL": 102.96938467967975,
   "n": 32,
-  "AIC": -193.93876935862852,
-  "BIC": -185.14435394183016,
+  "AIC": -193.9387693593595,
+  "BIC": -185.14435394256114,
   "params": {
     ".mean_function.c": [
-      0.06218328665967589,
-      0.06281989258561857
+      0.06218316734432096,
+      0.06281988818963999
     ],
-    ".kernel.kernels[0].variance": 0.024915266480674776,
-    ".kernel.kernels[0].lengthscales": 0.5536995094844223,
-    ".kernel.kernels[1].variance": 0.02491526648062006,
+    ".kernel.kernels[0].variance": 0.02491523795538313,
+    ".kernel.kernels[0].lengthscales": 0.5536981136405097,
+    ".kernel.kernels[1].variance": 0.02491523795536486,
     ".kernel.kernels[1].lengthscales": 1.8995148006030689,
-    ".likelihood.variance": 2.1838877688108423e-05
+    ".likelihood.variance": 2.1838857988055565e-05
   }
 }

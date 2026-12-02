@@ -1,0 +1,39 @@
+{
+  "name": "ZTF24abnafgr",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -1.4026488881241033,
+  "t_sd": 6.947002177357885,
+  "w_mean": 0.5843549055087185,
+  "w_sd": 0.09618374822819681,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 216.0280764882834,
+  "n": 68,
+  "AIC": -418.0561529765668,
+  "BIC": -402.51959904033407,
+  "params": {
+    ".mean_function.c": [
+      0.024556333307283965,
+      0.05895470102535331,
+      0.074803551213954
+    ],
+    ".kernel.kernels[0].variance": 0.033174603649347496,
+    ".kernel.kernels[0].lengthscales": 1.750976969022077,
+    ".kernel.kernels[1].variance": 0.033174603649636224,
+    ".kernel.kernels[1].lengthscales": 1.5595150195657135,
+    ".likelihood.variance": 4.5154492334798765e-05
+  }
+}

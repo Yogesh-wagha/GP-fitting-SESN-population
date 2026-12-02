@@ -1,0 +1,40 @@
+{
+  "name": "ZTF25aaurzyo",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 7.550683295674235,
+  "t_sd": 5.791918764549815,
+  "w_mean": 0.5669196368729678,
+  "w_sd": 0.08022940395451902,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 156.30275411776935,
+  "n": 47,
+  "AIC": -296.6055082355387,
+  "BIC": -281.80432742185826,
+  "params": {
+    ".mean_function.c": [
+      0.04777432520556226,
+      0.04936876400087032
+    ],
+    ".kernel.kernels[0].base.variance": 0.03541630419891112,
+    ".kernel.kernels[0].base.l_min": 0.3583049950171431,
+    ".kernel.kernels[0].base.l_relax": 3.085072094228119e-05,
+    ".kernel.kernels[0].base.width": 77.9668166624327,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.03541630418304531,
+    ".kernel.kernels[1].lengthscales": 1.8696387185555186,
+    ".likelihood.variance": 7.331012689464807e-06
+  }
+}

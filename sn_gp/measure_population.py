@@ -33,7 +33,15 @@ cosmo = FlatLambdaCDM(H0=70, Om0=0.3)
 
 REVIEW  = os.path.join(config.FIT_ROOT, "fit_review.csv")
 OUT     = os.path.join(config.FIT_ROOT, "population_measurements.csv")
-BTS     = os.path.expanduser("~/GP_SN/BTS.csv")   # for type + redshift
+BTS     = os.path.expanduser("~/GP_SN/BTS_SESN.csv")   # for type + redshift
+REJECTED = os.path.join(config.FIT_ROOT, "rejected_events.csv")   # written by review_fits.py
+EXCLUDE_TYPES = {"SN IIb"}                                         # never analysed
+
+
+def load_rejected():
+    if not os.path.exists(REJECTED):
+        return set()
+    return set(pd.read_csv(REJECTED, dtype=str)["ZTFID"].dropna())
 
 # the four kernels, and how a group key maps to a kernel name
 KERNELS = ["gibbs", "changepoint", "changepoint_1", "matern32"]
@@ -382,7 +390,14 @@ def mag_at_phase(fit, band, phase, z):
 # main
 # =====================================================================
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
+    ap.add_argument("--merged", action="store_true",
+                    help="measure the --merge-surveys fits (json_merged/) "
+                         "-> population_measurements_merged.csv")
+    ap.add_argument("--external", default=None, metavar="NAME",
+                    help="measure ONE event from another survey prepared by external.py "
+                         "-> fit/external/external_measurements.csv (population untouched)")
     ap.add_argument("--limit", type=int, default=None,
                     help="process only the first N chosen events (testing)")
     ap.add_argument("--events", nargs="+", default=None,
@@ -391,6 +406,23 @@ def main():
                     help="with --events: update those rows in the existing CSV "
                          "instead of writing a CSV containing only them")
     args = ap.parse_args()
+    if args.merged:
+        if not config.JSON_DIR.rstrip("/").endswith("_merged"):
+            config.JSON_DIR += "_merged"
+        OUT = OUT.replace(".csv", "_merged.csv")
+
+    ext = None
+    if args.external:
+        ev = pd.read_csv(config.EXT_EVENTS, dtype=str).fillna("")
+        hit = ev[ev["name"] == args.external]
+        if hit.empty:
+            raise SystemExit(f"{args.external} not in {config.EXT_EVENTS} -- run external.py first")
+        h = hit.iloc[0]
+        _f = lambda v: float(v) if str(v).strip() else np.nan
+        ext = dict(name=h["name"], type=h["type"], kernel=h["kernel"],
+                   z=_f(h["z"]), A_V=_f(h["A_V"]))
+        config.CSV_DIR = config.EXT_CSV_DIR           # its photometry and fit live here
+        config.JSON_DIR = config.EXT_JSON_DIR
 
     review = load_review()
     bic = load_bic()
@@ -410,6 +442,18 @@ def main():
                             _safe_z(r[zcol]) if zcol else np.nan,
                             _safe_z(r[avcol]) if avcol else np.nan)   # A_V (reuse _safe_z: numeric or NaN)
             for _, r in bts.iterrows()}
+
+    # never analysed: events rejected in review_fits.py, and excluded types (SN IIb)
+    rejected = load_rejected()
+    excluded = {z for z, (t, _, _) in meta.items() if t.strip() in EXCLUDE_TYPES}
+    n0 = len(chosen)
+    chosen = {z: k for z, k in chosen.items() if z not in rejected and z not in excluded}
+    print(f"skipping {n0 - len(chosen)} events (rejected in review, or type in "
+          f"{sorted(EXCLUDE_TYPES)})")
+
+    if ext:                                           # external event: no review / catalogue
+        chosen = {ext["name"]: ext["kernel"]}
+        meta = {ext["name"]: (ext["type"], ext["z"], ext["A_V"])}
 
     items = sorted(chosen.items())
     if args.events:
@@ -638,6 +682,15 @@ def main():
               else f"[{i}] {z_id:16s} {kern:13s} g={gband or '-':6s} r={rband or '-':6s}  (r NaN)")
 
     df = pd.DataFrame(rows)
+    if ext:                                           # replace this event's row, keep others
+        if df.empty:
+            raise SystemExit(f"{ext['name']}: measurement failed (see above)")
+        old = pd.read_csv(config.EXT_MEAS) if os.path.exists(config.EXT_MEAS) else pd.DataFrame()
+        if len(old):
+            old = old[old["ZTFID"].astype(str) != ext["name"]]
+        pd.concat([old, df], ignore_index=True).to_csv(config.EXT_MEAS, index=False)
+        print(f"\nwrote {ext['name']} -> {config.EXT_MEAS}")
+        return
     if args.events and args.append and os.path.exists(OUT):
         old = pd.read_csv(OUT)
         old = old[~old["ZTFID"].isin(df["ZTFID"])]          # drop the re-measured rows

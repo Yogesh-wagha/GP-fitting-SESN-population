@@ -1,0 +1,42 @@
+{
+  "name": "ZTF24aaysowl",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 200.0,
+  "right": 600.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 24.596196550053556,
+  "t_sd": 74.8586110366355,
+  "w_mean": 0.5637799920112988,
+  "w_sd": 0.11107556014186051,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 572.3160444647303,
+  "n": 267,
+  "AIC": -1126.6320889294607,
+  "BIC": -1094.3468510038583,
+  "params": {
+    ".mean_function.c": [
+      0.3102367888749952,
+      0.266896428938615,
+      0.23766330341096956
+    ],
+    ".kernel.kernels[0].base.variance": 0.1367282054541801,
+    ".kernel.kernels[0].base.l_min": 0.21744905542084259,
+    ".kernel.kernels[0].base.l_relax": 16.174615012290335,
+    ".kernel.kernels[0].base.width": 8.884246062827104,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.13672820545063147,
+    ".kernel.kernels[1].lengthscales": 1.3504320825249678,
+    ".likelihood.variance": 0.0004464931805215524
+  }
+}

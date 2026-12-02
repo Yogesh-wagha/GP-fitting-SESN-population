@@ -1,0 +1,40 @@
+{
+  "name": "ZTF18achdidy",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 200.0,
+  "right": 600.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 32.59128849281878,
+  "t_sd": 33.71158027469502,
+  "w_mean": 0.5598273337332097,
+  "w_sd": 0.0803694261469881,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 128.21006335460535,
+  "n": 41,
+  "AIC": -240.4201267092107,
+  "BIC": -226.71155017557624,
+  "params": {
+    ".mean_function.c": [
+      0.04524124562594755,
+      0.027092805879656536
+    ],
+    ".kernel.kernels[0].base.variance": 0.03322103790174063,
+    ".kernel.kernels[0].base.l_min": 0.5435273396950843,
+    ".kernel.kernels[0].base.l_relax": 0.00015622019247139656,
+    ".kernel.kernels[0].base.width": 81.70183891579887,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.033221037909933575,
+    ".kernel.kernels[1].lengthscales": 1.8663813740023993,
+    ".likelihood.variance": 2.648790541957534e-05
+  }
+}

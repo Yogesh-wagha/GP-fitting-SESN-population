@@ -1,0 +1,7 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796173690.451254 4185973 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796173693.186298 4185973 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+usage: measure_population.py [-h] [--merged] [--external NAME] [--limit LIMIT]
+                             [--events EVENTS [EVENTS ...]] [--append]
+measure_population.py: error: unrecognized arguments: --precache

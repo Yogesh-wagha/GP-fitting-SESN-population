@@ -18,8 +18,8 @@ import pandas as pd
 BASE    = "/users/ariywagh/GP_SN/"
 CSV_DIR = os.path.join(BASE, "BTS_csv")
 FIT_ROOT = os.path.expanduser("~/GP_SN/sn_gp/fit")
-FIG_DIR  = os.path.join(FIT_ROOT, "fig")
-JSON_DIR = os.path.join(FIT_ROOT, "json")
+FIG_DIR  = os.path.join(FIT_ROOT, "fig_merged")
+JSON_DIR = os.path.join(FIT_ROOT, "json_merged")
 CP_OVERRIDES = os.path.join(FIT_ROOT, "cp_overrides.csv")   # ZTFID,cp_days_1,cp_days_2
 
 # ----------------------------------------------------------------------
@@ -140,3 +140,15 @@ def load_cp_override(name):
     d1 = float(r["cp_days_1"]) if r["cp_days_1"].strip() else None
     d2 = float(r["cp_days_2"]) if ("cp_days_2" in r and r["cp_days_2"].strip()) else None
     return (d1, d2)
+
+# ----------------------------------------------------------------------
+# external events (other surveys) compared against the population.
+# Written by external.py; kept apart from the BTS fits so they never enter
+# the population review or measurements.
+# ----------------------------------------------------------------------
+EXT_ROOT     = os.path.join(FIT_ROOT, "external")
+EXT_CSV_DIR  = os.path.join(EXT_ROOT, "csv")       # photometry in pipeline format
+EXT_JSON_DIR = os.path.join(EXT_ROOT, "json")      # GP fits
+EXT_FIG_DIR  = os.path.join(EXT_ROOT, "fig")       # fit plots
+EXT_EVENTS   = os.path.join(EXT_ROOT, "events.csv")                 # name, type, z, A_V, kernel, ...
+EXT_MEAS     = os.path.join(EXT_ROOT, "external_measurements.csv")  # one row per event

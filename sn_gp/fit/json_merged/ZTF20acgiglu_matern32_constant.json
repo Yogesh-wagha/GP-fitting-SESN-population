@@ -1,0 +1,37 @@
+{
+  "name": "ZTF20acgiglu",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.5799345711850385,
+  "t_sd": 25.498082080870326,
+  "w_mean": 0.5860337580518641,
+  "w_sd": 0.07665011278651006,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 259.55928976681537,
+  "n": 63,
+  "AIC": -507.11857953363074,
+  "BIC": -494.25977117528157,
+  "params": {
+    ".mean_function.c": [
+      0.04248236755956724,
+      0.08572277156656616
+    ],
+    ".kernel.kernels[0].variance": 0.043892606480861074,
+    ".kernel.kernels[0].lengthscales": 0.38247631503263513,
+    ".kernel.kernels[1].variance": 0.043892606470483424,
+    ".kernel.kernels[1].lengthscales": 1.9569442828843306,
+    ".likelihood.variance": 1.0000664993113287e-06
+  }
+}

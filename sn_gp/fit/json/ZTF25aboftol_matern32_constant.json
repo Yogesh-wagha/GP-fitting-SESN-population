@@ -3,7 +3,7 @@
   "kernel": "matern32",
   "mean": "constant",
   "bands_mode": "gri",
-  "left": 100.0,
+  "left": null,
   "right": null,
   "gap_l": null,
   "gap_r": null,
@@ -19,20 +19,20 @@
     "ztfr"
   ],
   "k": 7,
-  "lnL": 863.1327495072192,
+  "lnL": 863.1327495072604,
   "n": 239,
-  "AIC": -1712.2654990144383,
-  "BIC": -1687.9302541509178,
+  "AIC": -1712.2654990145209,
+  "BIC": -1687.9302541510003,
   "params": {
     ".mean_function.c": [
-      0.05529917280858998,
-      0.07659600727022253,
-      0.08749495176056225
+      0.055299172196461334,
+      0.07659600766629035,
+      0.08749495251752616
     ],
-    ".kernel.kernels[0].variance": 0.027195637121041945,
-    ".kernel.kernels[0].lengthscales": 0.2666286488002864,
-    ".kernel.kernels[1].variance": 0.02719563712481465,
+    ".kernel.kernels[0].variance": 0.027195637067794567,
+    ".kernel.kernels[0].lengthscales": 0.2666286433338496,
+    ".kernel.kernels[1].variance": 0.027195637064777314,
     ".kernel.kernels[1].lengthscales": 1.9195621633778972,
-    ".likelihood.variance": 1.4348640667287319e-05
+    ".likelihood.variance": 1.4348640788557455e-05
   }
 }

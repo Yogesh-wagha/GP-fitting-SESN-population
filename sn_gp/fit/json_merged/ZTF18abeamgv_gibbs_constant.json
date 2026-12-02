@@ -1,0 +1,40 @@
+{
+  "name": "ZTF18abeamgv",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 4.549299494523056,
+  "t_sd": 9.300543227914178,
+  "w_mean": 0.5857651086214188,
+  "w_sd": 0.07673457341311404,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 369.7158519757571,
+  "n": 114,
+  "AIC": -723.4317039515142,
+  "BIC": -701.5421163643583,
+  "params": {
+    ".mean_function.c": [
+      0.031801290513639176,
+      0.064117951300617
+    ],
+    ".kernel.kernels[0].base.variance": 0.03173245809804394,
+    ".kernel.kernels[0].base.l_min": 0.9662440284833826,
+    ".kernel.kernels[0].base.l_relax": 13.017359091294296,
+    ".kernel.kernels[0].base.width": 17.392564129879062,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.03173245809099562,
+    ".kernel.kernels[1].lengthscales": 1.954790302833231,
+    ".likelihood.variance": 6.215137671065058e-05
+  }
+}

@@ -13586,6 +13586,12 @@
           "single_user_group": true
         },
         {
+          "id": 22,
+          "name": "yssharma",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
           "id": 41,
           "name": "Redshift Completeness Factor",
           "nickname": "rcf",
@@ -13608,40 +13614,6 @@
       "magerr": 0.17261900007724762,
       "magsys": "ab",
       "limiting_mag": 20.6653995513916
-    },
-    {
-      "obj_id": "ZTF20abtkjfw",
-      "ra": 61.1617958,
-      "dec": 33.8085327,
-      "filter": "ztfr",
-      "mjd": 59145.34354169993,
-      "snr": 6.28980017282017,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 1533365,
-      "altdata": null,
-      "created_at": "2020-11-04T20:47:11.468824",
-      "groups": [
-        {
-          "id": 22,
-          "name": "yssharma",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        }
-      ],
-      "mag": 20.461767196655273,
-      "magerr": 0.1726185530424118,
-      "magsys": "ab",
-      "limiting_mag": 20.665428161621094
     },
     {
       "obj_id": "ZTF20abtkjfw",
@@ -18821,40 +18793,6 @@
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 43605399,
-      "altdata": null,
-      "created_at": "2021-03-29T08:20:42.661848",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 27,
-          "name": "dekishalay",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": null,
-      "magerr": null,
-      "magsys": "ab",
-      "limiting_mag": 18.76143811960506
-    },
-    {
-      "obj_id": "ZTF20abtkjfw",
-      "ra": null,
-      "dec": null,
-      "filter": "sdssr",
-      "mjd": 59245.243322,
-      "snr": null,
-      "instrument_id": 41,
-      "instrument_name": "Sinistro",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
       "id": 43605405,
       "altdata": null,
       "created_at": "2021-03-29T09:03:22.062237",
@@ -18946,5 +18884,5 @@
       "limiting_mag": 18.62863979910595
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

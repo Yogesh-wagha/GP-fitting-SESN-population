@@ -1,0 +1,42 @@
+{
+  "name": "ZTF24abuunge",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 55.93993618942894,
+  "t_sd": 54.463732873168034,
+  "w_mean": 0.6085402621726573,
+  "w_sd": 0.10806968598946386,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 219.08244777780507,
+  "n": 103,
+  "AIC": -420.16489555561014,
+  "BIC": -396.45233466154343,
+  "params": {
+    ".mean_function.c": [
+      0.07226377079594416,
+      0.11920124380680264,
+      0.1653182306459753
+    ],
+    ".kernel.kernels[0].base.variance": 0.11327923472779987,
+    ".kernel.kernels[0].base.l_min": 0.3155768369714346,
+    ".kernel.kernels[0].base.l_relax": 5.521273017963638e-05,
+    ".kernel.kernels[0].base.width": 75.54092353931968,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.11327923471887484,
+    ".kernel.kernels[1].lengthscales": 1.3879932991997783,
+    ".likelihood.variance": 0.00023279284809950206
+  }
+}

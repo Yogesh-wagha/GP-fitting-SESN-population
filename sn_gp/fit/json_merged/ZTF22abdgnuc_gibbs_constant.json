@@ -1,0 +1,40 @@
+{
+  "name": "ZTF22abdgnuc",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.11410952962058432,
+  "t_sd": 11.170024144556134,
+  "w_mean": 0.5665171670754173,
+  "w_sd": 0.08025413270590447,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 49.62113049145774,
+  "n": 17,
+  "AIC": -83.24226098291548,
+  "BIC": -76.57655423046575,
+  "params": {
+    ".mean_function.c": [
+      0.03803643575331513,
+      0.04771827282930055
+    ],
+    ".kernel.kernels[0].base.variance": 1.4426090156754429e-06,
+    ".kernel.kernels[0].base.l_min": 12.208114351514753,
+    ".kernel.kernels[0].base.l_relax": 14.810938388640805,
+    ".kernel.kernels[0].base.width": 12.463316572305535,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 1.442609015732204e-06,
+    ".kernel.kernels[1].lengthscales": 1.8690626257177676,
+    ".likelihood.variance": 0.00017069033191017296
+  }
+}

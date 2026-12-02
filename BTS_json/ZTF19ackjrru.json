@@ -19559,6 +19559,40 @@
     },
     {
       "obj_id": "ZTF19ackjrru",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58877.280277799815,
+      "snr": null,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "",
+      "id": 1539126,
+      "altdata": null,
+      "created_at": "2020-11-04T20:48:56.992824",
+      "groups": [
+        {
+          "id": 22,
+          "name": "yssharma",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 41,
+          "name": "Redshift Completeness Factor",
+          "nickname": "rcf",
+          "single_user_group": false
+        }
+      ],
+      "mag": null,
+      "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 20.277999877929688
+    },
+    {
+      "obj_id": "ZTF19ackjrru",
       "ra": 135.8131345,
       "dec": 40.2423259,
       "filter": "ztfr",
@@ -19596,14 +19630,14 @@
       "ra": null,
       "dec": null,
       "filter": "ztfr",
-      "mjd": 58877.280277799815,
+      "mjd": 58877.28644679999,
       "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 1539126,
+      "id": 1539127,
       "altdata": null,
       "created_at": "2020-11-04T20:48:56.992824",
       "groups": [
@@ -19623,7 +19657,7 @@
       "mag": null,
       "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 20.277999877929688
+      "limiting_mag": 20.236099243164062
     },
     {
       "obj_id": "ZTF19ackjrru",
@@ -19664,14 +19698,14 @@
       "ra": null,
       "dec": null,
       "filter": "ztfr",
-      "mjd": 58877.28644679999,
+      "mjd": 58877.3104514,
       "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 1539127,
+      "id": 1539129,
       "altdata": null,
       "created_at": "2020-11-04T20:48:56.992824",
       "groups": [
@@ -19691,7 +19725,7 @@
       "mag": null,
       "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 20.236099243164062
+      "limiting_mag": 20.236400604248047
     },
     {
       "obj_id": "ZTF19ackjrru",
@@ -19724,40 +19758,6 @@
       ],
       "mag": 19.734899520874023,
       "magerr": 0.14559200406074524,
-      "magsys": "ab",
-      "limiting_mag": 20.236400604248047
-    },
-    {
-      "obj_id": "ZTF19ackjrru",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58877.3104514,
-      "snr": null,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 1539129,
-      "altdata": null,
-      "created_at": "2020-11-04T20:48:56.992824",
-      "groups": [
-        {
-          "id": 22,
-          "name": "yssharma",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        }
-      ],
-      "mag": null,
-      "magerr": null,
       "magsys": "ab",
       "limiting_mag": 20.236400604248047
     },
@@ -28942,5 +28942,5 @@
       "limiting_mag": 15.34
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

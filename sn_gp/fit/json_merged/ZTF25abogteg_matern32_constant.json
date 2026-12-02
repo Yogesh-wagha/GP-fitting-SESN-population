@@ -1,0 +1,39 @@
+{
+  "name": "ZTF25abogteg",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -3.2024553171565993,
+  "t_sd": 17.060125801640226,
+  "w_mean": 0.5960565733381441,
+  "w_sd": 0.10344652755349337,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 178.03687235511975,
+  "n": 58,
+  "AIC": -342.0737447102395,
+  "BIC": -327.6506436364146,
+  "params": {
+    ".mean_function.c": [
+      0.04862039355318901,
+      0.07701602751588235,
+      0.09406289724396823
+    ],
+    ".kernel.kernels[0].variance": 0.02732607326220589,
+    ".kernel.kernels[0].lengthscales": 0.6221645480232553,
+    ".kernel.kernels[1].variance": 0.02732607326219716,
+    ".kernel.kernels[1].lengthscales": 1.4500245058726915,
+    ".likelihood.variance": 4.314010156935425e-05
+  }
+}

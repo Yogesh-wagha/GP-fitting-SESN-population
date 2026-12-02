@@ -1,0 +1,40 @@
+{
+  "name": "ZTF20actekrw",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 50.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.7943351141710602,
+  "t_sd": 8.569881225183503,
+  "w_mean": 0.5847576732572499,
+  "w_sd": 0.07704213333687845,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 395.64321421055706,
+  "n": 112,
+  "AIC": -775.2864284211141,
+  "BIC": -753.5384374507533,
+  "params": {
+    ".mean_function.c": [
+      0.032294238090251746,
+      0.07170914835663533
+    ],
+    ".kernel.kernels[0].base.variance": 0.049751427424353005,
+    ".kernel.kernels[0].base.l_min": 1.578952046496795,
+    ".kernel.kernels[0].base.l_relax": 0.0030871324965679693,
+    ".kernel.kernels[0].base.width": 66.7955487797401,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.04975142745834063,
+    ".kernel.kernels[1].lengthscales": 1.9469865838748541,
+    ".likelihood.variance": 3.179212725242391e-05
+  }
+}

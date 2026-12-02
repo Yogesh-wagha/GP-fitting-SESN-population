@@ -1,0 +1,39 @@
+{
+  "name": "ZTF26abpanks",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.389438652493419,
+  "t_sd": 13.361371311322669,
+  "w_mean": 0.6490529506677513,
+  "w_sd": 0.12070515286163118,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 572.5299581965515,
+  "n": 174,
+  "AIC": -1131.059916393103,
+  "BIC": -1108.9465292986015,
+  "params": {
+    ".mean_function.c": [
+      0.017400233380971967,
+      0.021007970669058892,
+      0.02261233941399278
+    ],
+    ".kernel.kernels[0].variance": 0.08193582108276869,
+    ".kernel.kernels[0].lengthscales": 1.5764414463746101,
+    ".kernel.kernels[1].variance": 0.0819358210793706,
+    ".kernel.kernels[1].lengthscales": 1.2426975687769568,
+    ".likelihood.variance": 3.536099899175946e-05
+  }
+}

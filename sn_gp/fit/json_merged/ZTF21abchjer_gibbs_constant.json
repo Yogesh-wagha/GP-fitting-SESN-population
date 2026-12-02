@@ -1,0 +1,42 @@
+{
+  "name": "ZTF21abchjer",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 200.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 26.45310562165715,
+  "t_sd": 30.0388780703632,
+  "w_mean": 0.5874763421561328,
+  "w_sd": 0.12034546586831915,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 293.34665811142895,
+  "n": 93,
+  "AIC": -568.6933162228579,
+  "BIC": -545.8999207844786,
+  "params": {
+    ".mean_function.c": [
+      0.022658040441915172,
+      0.05231551929257701,
+      0.05602867517557339
+    ],
+    ".kernel.kernels[0].base.variance": 0.028206016009107552,
+    ".kernel.kernels[0].base.l_min": 0.2546935039128666,
+    ".kernel.kernels[0].base.l_relax": 9.387226216221476,
+    ".kernel.kernels[0].base.width": 27.539814242849474,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.028206016010840815,
+    ".kernel.kernels[1].lengthscales": 1.2464117274191995,
+    ".likelihood.variance": 3.0150582146652167e-05
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "ZTF19aanbpus",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 35.33241316007452,
+  "t_sd": 52.61666343510478,
+  "w_mean": 0.6135963877240113,
+  "w_sd": 0.1164362274740015,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 225.4613204684992,
+  "n": 133,
+  "AIC": -432.9226409369984,
+  "BIC": -406.9094987830026,
+  "params": {
+    ".mean_function.c": [
+      0.3909057650981684,
+      0.5627198411026135,
+      0.508729219982414
+    ],
+    ".kernel.kernels[0].base.variance": 0.2822006381333678,
+    ".kernel.kernels[0].base.l_min": 0.13518136048758175,
+    ".kernel.kernels[0].base.l_relax": 12.398285398172577,
+    ".kernel.kernels[0].base.width": 18.729128386055542,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.28220063812813045,
+    ".kernel.kernels[1].lengthscales": 1.2882588456714883,
+    ".likelihood.variance": 0.00035167919956226036
+  }
+}

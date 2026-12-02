@@ -33183,33 +33183,45 @@
       "dec": null,
       "filter": "ztfg",
       "mjd": 58876.19342589984,
-      "snr": 8.475371101007084,
+      "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
-      "origin": "fp",
-      "id": 797135179,
+      "origin": "",
+      "id": 1674957,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522156",
+      "created_at": "2020-11-04T21:35:18.533161",
       "groups": [
         {
-          "id": 1,
-          "name": "Sitewide Group",
+          "id": 22,
+          "name": "yssharma",
           "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 37,
+          "name": "andytzanidakis",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 41,
+          "name": "Redshift Completeness Factor",
+          "nickname": "rcf",
           "single_user_group": false
         },
         {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
+          "id": 43,
+          "name": "Census of the Local Universe Caltech",
+          "nickname": "clu",
+          "single_user_group": false
         }
       ],
-      "mag": 20.530180285260816,
-      "magerr": 0.12810485721729836,
+      "mag": null,
+      "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 20.7705
+      "limiting_mag": 20.77050018310547
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -33263,45 +33275,33 @@
       "dec": null,
       "filter": "ztfg",
       "mjd": 58876.19342589984,
-      "snr": null,
+      "snr": 8.475371101007084,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
-      "origin": "",
-      "id": 1674957,
+      "origin": "fp",
+      "id": 797135179,
       "altdata": null,
-      "created_at": "2020-11-04T21:35:18.533161",
+      "created_at": "2026-03-09T02:34:06.522156",
       "groups": [
         {
-          "id": 22,
-          "name": "yssharma",
+          "id": 1,
+          "name": "Sitewide Group",
           "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 37,
-          "name": "andytzanidakis",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
           "single_user_group": false
         },
         {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
         }
       ],
-      "mag": null,
-      "magerr": null,
+      "mag": 20.530180285260816,
+      "magerr": 0.12810485721729836,
       "magsys": "ab",
-      "limiting_mag": 20.77050018310547
+      "limiting_mag": 20.7705
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -33657,40 +33657,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58878.18259260012,
-      "snr": 6.921992312975516,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135180,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522181",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.975290934901473,
-      "magerr": 0.1568531364478517,
-      "magsys": "ab",
-      "limiting_mag": 19.7948
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8480872,
       "dec": 27.7219056,
       "filter": "ztfr",
@@ -33739,17 +33705,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfg",
-      "mjd": 58878.207916699816,
-      "snr": 4.139459468545387,
+      "filter": "ztfr",
+      "mjd": 58878.18259260012,
+      "snr": 6.921992312975516,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135181,
+      "id": 797135180,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522196",
+      "created_at": "2026-03-09T02:34:06.522181",
       "groups": [
         {
           "id": 1,
@@ -33764,10 +33730,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 20.674905384214355,
-      "magerr": 0.2622893672491155,
+      "mag": 19.975290934901473,
+      "magerr": 0.1568531364478517,
       "magsys": "ab",
-      "limiting_mag": 19.9873
+      "limiting_mag": 19.7948
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -33820,16 +33786,16 @@
       "ra": null,
       "dec": null,
       "filter": "ztfg",
-      "mjd": 58879.19592589978,
-      "snr": 6.803210019516026,
+      "mjd": 58878.207916699816,
+      "snr": 4.139459468545387,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135182,
+      "id": 797135181,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522213",
+      "created_at": "2026-03-09T02:34:06.522196",
       "groups": [
         {
           "id": 1,
@@ -33844,10 +33810,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 20.342871661651728,
-      "magerr": 0.1595917517823987,
+      "mag": 20.674905384214355,
+      "magerr": 0.2622893672491155,
       "magsys": "ab",
-      "limiting_mag": 20.2088
+      "limiting_mag": 19.9873
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -33894,6 +33860,40 @@
       "magerr": 0.2788810133934021,
       "magsys": "ab",
       "limiting_mag": 20.208799362182617
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 58879.19592589978,
+      "snr": 6.803210019516026,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135182,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522213",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 20.342871661651728,
+      "magerr": 0.1595917517823987,
+      "magsys": "ab",
+      "limiting_mag": 20.2088
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -34601,40 +34601,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58880.20803239988,
-      "snr": 14.604670574334348,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135183,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522229",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.529826612665854,
-      "magerr": 0.07434171138828409,
-      "magsys": "ab",
-      "limiting_mag": 20.2764
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479342,
       "dec": 27.7219843,
       "filter": "ztfr",
@@ -34678,6 +34644,40 @@
       "magerr": 0.11727699637413026,
       "magsys": "ab",
       "limiting_mag": 20.276399612426758
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58880.20803239988,
+      "snr": 14.604670574334348,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135183,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522229",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.529826612665854,
+      "magerr": 0.07434171138828409,
+      "magsys": "ab",
+      "limiting_mag": 20.2764
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -35113,40 +35113,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58882.14381940011,
-      "snr": 21.089872383136356,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135185,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522260",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.038873030456962,
-      "magerr": 0.051481402306933516,
-      "magsys": "ab",
-      "limiting_mag": 20.1582
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479133,
       "dec": 27.7219702,
       "filter": "ztfr",
@@ -35196,16 +35162,16 @@
       "ra": null,
       "dec": null,
       "filter": "ztfr",
-      "mjd": 58883.19123840006,
-      "snr": 4.372066120182565,
+      "mjd": 58882.14381940011,
+      "snr": 21.089872383136356,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135186,
+      "id": 797135185,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522275",
+      "created_at": "2026-03-09T02:34:06.522260",
       "groups": [
         {
           "id": 1,
@@ -35220,10 +35186,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.78892650513269,
-      "magerr": 0.2483348089696302,
+      "mag": 19.038873030456962,
+      "magerr": 0.051481402306933516,
       "magsys": "ab",
-      "limiting_mag": 17.9181
+      "limiting_mag": 20.1582
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -35270,6 +35236,40 @@
       "magerr": null,
       "magsys": "ab",
       "limiting_mag": 17.918100357055664
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58883.19123840006,
+      "snr": 4.372066120182565,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135186,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522275",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.78892650513269,
+      "magerr": 0.2483348089696302,
+      "magsys": "ab",
+      "limiting_mag": 17.9181
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -35977,40 +35977,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58892.28561339993,
-      "snr": 45.26860048255989,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135187,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522290",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.08129760923977,
-      "magerr": 0.02398431127059955,
-      "magsys": "ab",
-      "limiting_mag": 20.1725
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479009,
       "dec": 27.721976,
       "filter": "ztfr",
@@ -36054,6 +36020,40 @@
       "magerr": 0.0643950030207634,
       "magsys": "ab",
       "limiting_mag": 20.172500610351562
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58892.28561339993,
+      "snr": 45.26860048255989,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135187,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522290",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.08129760923977,
+      "magerr": 0.02398431127059955,
+      "magsys": "ab",
+      "limiting_mag": 20.1725
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -36409,40 +36409,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58894.24545140006,
-      "snr": 61.89655335086471,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135188,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522307",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 17.95744661009924,
-      "magerr": 0.01754114156572761,
-      "magsys": "ab",
-      "limiting_mag": 20.5508
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479036,
       "dec": 27.7219615,
       "filter": "ztfr",
@@ -36491,17 +36457,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfg",
-      "mjd": 58895.15575229982,
-      "snr": 54.056544570012356,
+      "filter": "ztfr",
+      "mjd": 58894.24545140006,
+      "snr": 61.89655335086471,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135189,
+      "id": 797135188,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522323",
+      "created_at": "2026-03-09T02:34:06.522307",
       "groups": [
         {
           "id": 1,
@@ -36516,10 +36482,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.18242929212516,
-      "magerr": 0.02008519437182888,
+      "mag": 17.95744661009924,
+      "magerr": 0.01754114156572761,
       "magsys": "ab",
-      "limiting_mag": 20.6503
+      "limiting_mag": 20.5508
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -36566,6 +36532,40 @@
       "magerr": 0.05753299966454506,
       "magsys": "ab",
       "limiting_mag": 20.650299072265625
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 58895.15575229982,
+      "snr": 54.056544570012356,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135189,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522323",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.18242929212516,
+      "magerr": 0.02008519437182888,
+      "magsys": "ab",
+      "limiting_mag": 20.6503
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -37753,40 +37753,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58905.187604200095,
-      "snr": 42.16322706517365,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135196,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522433",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.163464768704955,
-      "magerr": 0.025750785229979114,
-      "magsys": "ab",
-      "limiting_mag": 20.155
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479228,
       "dec": 27.7219441,
       "filter": "ztfr",
@@ -37830,6 +37796,40 @@
       "magerr": 0.07636500149965286,
       "magsys": "ab",
       "limiting_mag": 20.155000686645508
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58905.187604200095,
+      "snr": 42.16322706517365,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135196,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522433",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.163464768704955,
+      "magerr": 0.025750785229979114,
+      "magsys": "ab",
+      "limiting_mag": 20.155
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -38185,40 +38185,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 58906.141377300024,
-      "snr": 28.251417136053796,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135197,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522450",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.87986242109252,
-      "magerr": 0.03843121212395885,
-      "magsys": "ab",
-      "limiting_mag": 20.3943
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8479153,
       "dec": 27.7219537,
       "filter": "ztfg",
@@ -38267,17 +38233,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfr",
-      "mjd": 58906.20734950015,
-      "snr": 39.16166562934445,
+      "filter": "ztfg",
+      "mjd": 58906.141377300024,
+      "snr": 28.251417136053796,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135198,
+      "id": 797135197,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522469",
+      "created_at": "2026-03-09T02:34:06.522450",
       "groups": [
         {
           "id": 1,
@@ -38292,10 +38258,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.200040938899356,
-      "magerr": 0.027724464404409045,
+      "mag": 18.87986242109252,
+      "magerr": 0.03843121212395885,
       "magsys": "ab",
-      "limiting_mag": 20.078
+      "limiting_mag": 20.3943
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -38347,17 +38313,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfg",
-      "mjd": 58906.25895830011,
-      "snr": 23.92244011715711,
+      "filter": "ztfr",
+      "mjd": 58906.20734950015,
+      "snr": 39.16166562934445,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135199,
+      "id": 797135198,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522485",
+      "created_at": "2026-03-09T02:34:06.522469",
       "groups": [
         {
           "id": 1,
@@ -38372,10 +38338,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.927669873817784,
-      "magerr": 0.04538567969826131,
+      "mag": 18.200040938899356,
+      "magerr": 0.027724464404409045,
       "magsys": "ab",
-      "limiting_mag": 20.2957
+      "limiting_mag": 20.078
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -38427,17 +38393,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfr",
-      "mjd": 58909.11358800018,
-      "snr": 27.880154962457407,
+      "filter": "ztfg",
+      "mjd": 58906.25895830011,
+      "snr": 23.92244011715711,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135200,
+      "id": 797135199,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522500",
+      "created_at": "2026-03-09T02:34:06.522485",
       "groups": [
         {
           "id": 1,
@@ -38452,10 +38418,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.377056783939633,
-      "magerr": 0.038942975970547855,
+      "mag": 18.927669873817784,
+      "magerr": 0.04538567969826131,
       "magsys": "ab",
-      "limiting_mag": 19.8036
+      "limiting_mag": 20.2957
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -38508,16 +38474,16 @@
       "ra": null,
       "dec": null,
       "filter": "ztfr",
-      "mjd": 58909.15020829998,
-      "snr": 22.06274855494475,
+      "mjd": 58909.11358800018,
+      "snr": 27.880154962457407,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135201,
+      "id": 797135200,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522563",
+      "created_at": "2026-03-09T02:34:06.522500",
       "groups": [
         {
           "id": 1,
@@ -38532,10 +38498,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.47341985090121,
-      "magerr": 0.04921128489744728,
+      "mag": 18.377056783939633,
+      "magerr": 0.038942975970547855,
       "magsys": "ab",
-      "limiting_mag": 19.5921
+      "limiting_mag": 19.8036
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -38582,6 +38548,40 @@
       "magerr": 0.099822998046875,
       "magsys": "ab",
       "limiting_mag": 19.592100143432617
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58909.15020829998,
+      "snr": 22.06274855494475,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135201,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522563",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.47341985090121,
+      "magerr": 0.04921128489744728,
+      "magsys": "ab",
+      "limiting_mag": 19.5921
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -43221,40 +43221,6 @@
     },
     {
       "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 58955.19868060015,
-      "snr": 13.183123366475384,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135205,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522637",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.611045810195982,
-      "magerr": 0.08235804024402527,
-      "magsys": "ab",
-      "limiting_mag": 20.1893
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
       "ra": 103.8478552,
       "dec": 27.7220254,
       "filter": "ztfr",
@@ -43298,6 +43264,40 @@
       "magerr": 0.14005200564861298,
       "magsys": "ab",
       "limiting_mag": 20.189300537109375
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58955.19868060015,
+      "snr": 13.183123366475384,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135205,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522637",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.611045810195982,
+      "magerr": 0.08235804024402527,
+      "magsys": "ab",
+      "limiting_mag": 20.1893
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -44537,40 +44537,6 @@
       "dec": null,
       "filter": "ztfg",
       "mjd": 58964.165925899986,
-      "snr": 6.716633262152498,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "fp",
-      "id": 797135206,
-      "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522669",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 13,
-          "name": "fremling",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 20.591077697157658,
-      "magerr": 0.16164887412807477,
-      "magsys": "ab",
-      "limiting_mag": 20.4403
-    },
-    {
-      "obj_id": "ZTF20aalcyih",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 58964.165925899986,
       "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
@@ -44615,17 +44581,17 @@
       "obj_id": "ZTF20aalcyih",
       "ra": null,
       "dec": null,
-      "filter": "ztfr",
-      "mjd": 58964.221169000026,
-      "snr": 10.337301520120432,
+      "filter": "ztfg",
+      "mjd": 58964.165925899986,
+      "snr": 6.716633262152498,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "fp",
-      "id": 797135207,
+      "id": 797135206,
       "altdata": null,
-      "created_at": "2026-03-09T02:34:06.522682",
+      "created_at": "2026-03-09T02:34:06.522669",
       "groups": [
         {
           "id": 1,
@@ -44640,10 +44606,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 19.546022699797916,
-      "magerr": 0.1050309118530462,
+      "mag": 20.591077697157658,
+      "magerr": 0.16164887412807477,
       "magsys": "ab",
-      "limiting_mag": 19.8602
+      "limiting_mag": 20.4403
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -44690,6 +44656,40 @@
       "magerr": 0.20023052394390106,
       "magsys": "ab",
       "limiting_mag": 19.85848617553711
+    },
+    {
+      "obj_id": "ZTF20aalcyih",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58964.221169000026,
+      "snr": 10.337301520120432,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "fp",
+      "id": 797135207,
+      "altdata": null,
+      "created_at": "2026-03-09T02:34:06.522682",
+      "groups": [
+        {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
+          "id": 13,
+          "name": "fremling",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.546022699797916,
+      "magerr": 0.1050309118530462,
+      "magsys": "ab",
+      "limiting_mag": 19.8602
     },
     {
       "obj_id": "ZTF20aalcyih",
@@ -82752,5 +82752,5 @@
       "limiting_mag": 19.642
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

@@ -1,0 +1,42 @@
+{
+  "name": "ZTF21aarasky",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.909255899954587,
+  "t_sd": 3.9920048521794578,
+  "w_mean": 0.6018038806191355,
+  "w_sd": 0.10615256975726388,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 130.54174277376492,
+  "n": 42,
+  "AIC": -243.08348554752985,
+  "BIC": -227.44445898297954,
+  "params": {
+    ".mean_function.c": [
+      0.11293233813014754,
+      0.14629705127702522,
+      0.12434546464897109
+    ],
+    ".kernel.kernels[0].base.variance": 0.02469886912884435,
+    ".kernel.kernels[0].base.l_min": 0.22130576189892617,
+    ".kernel.kernels[0].base.l_relax": 0.23854801468736742,
+    ".kernel.kernels[0].base.width": 55.57273919250413,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.024698869130798842,
+    ".kernel.kernels[1].lengthscales": 1.4130604689363697,
+    ".likelihood.variance": 1.6413041201544882e-05
+  }
+}

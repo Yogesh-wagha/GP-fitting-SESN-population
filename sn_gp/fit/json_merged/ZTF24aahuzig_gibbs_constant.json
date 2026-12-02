@@ -1,0 +1,42 @@
+{
+  "name": "ZTF24aahuzig",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 19.813347558750557,
+  "t_sd": 23.950417681437713,
+  "w_mean": 0.6217556674313297,
+  "w_sd": 0.10342726191763436,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 202.40609972868023,
+  "n": 63,
+  "AIC": -386.81219945736046,
+  "BIC": -367.52398691983666,
+  "params": {
+    ".mean_function.c": [
+      0.05104462422273911,
+      0.08260806586013177,
+      0.09735676885867077
+    ],
+    ".kernel.kernels[0].base.variance": 0.036835233426800604,
+    ".kernel.kernels[0].base.l_min": 0.36552318040899545,
+    ".kernel.kernels[0].base.l_relax": 0.002654417867264744,
+    ".kernel.kernels[0].base.width": 68.2672945210204,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.036835233430778554,
+    ".kernel.kernels[1].lengthscales": 1.450294605299079,
+    ".likelihood.variance": 2.569856017426965e-05
+  }
+}

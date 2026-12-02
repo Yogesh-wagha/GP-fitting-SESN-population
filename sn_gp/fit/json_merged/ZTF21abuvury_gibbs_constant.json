@@ -1,0 +1,40 @@
+{
+  "name": "ZTF21abuvury",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 4.3922824126859314,
+  "t_sd": 6.343933611351994,
+  "w_mean": 0.563849514699347,
+  "w_sd": 0.08036690992381794,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 133.99633779831646,
+  "n": 39,
+  "AIC": -251.99267559663292,
+  "BIC": -238.68418242759574,
+  "params": {
+    ".mean_function.c": [
+      0.03861607735030031,
+      0.03502566528136971
+    ],
+    ".kernel.kernels[0].base.variance": 0.05311416157134308,
+    ".kernel.kernels[0].base.l_min": 0.8479605179427957,
+    ".kernel.kernels[0].base.l_relax": 3.507950307350297e-05,
+    ".kernel.kernels[0].base.width": 78.57427552635211,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.053114161595027146,
+    ".kernel.kernels[1].lengthscales": 1.866439808898827,
+    ".likelihood.variance": 1.1499967456720319e-05
+  }
+}

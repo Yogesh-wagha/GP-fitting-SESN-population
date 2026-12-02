@@ -1,0 +1,39 @@
+{
+  "name": "ZTF24abajmau",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 14.521997114056727,
+  "t_sd": 28.22623904846039,
+  "w_mean": 0.6421688668422696,
+  "w_sd": 0.10806409786884978,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 628.3099979135087,
+  "n": 169,
+  "AIC": -1242.6199958270174,
+  "BIC": -1220.710704822556,
+  "params": {
+    ".mean_function.c": [
+      0.022649397920179098,
+      0.041146008157210895,
+      0.04405096487663091
+    ],
+    ".kernel.kernels[0].variance": 0.01723894264494678,
+    ".kernel.kernels[0].lengthscales": 0.4244672532114553,
+    ".kernel.kernels[1].variance": 0.01723894264507165,
+    ".kernel.kernels[1].lengthscales": 1.3880650739531,
+    ".likelihood.variance": 1.3559555020161117e-05
+  }
+}

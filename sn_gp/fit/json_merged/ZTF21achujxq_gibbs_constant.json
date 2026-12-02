@@ -1,0 +1,40 @@
+{
+  "name": "ZTF21achujxq",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 10.181234574186213,
+  "t_sd": 11.803306221044961,
+  "w_mean": 0.6006881511771062,
+  "w_sd": 0.07035537732925466,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 84.5489382673704,
+  "n": 31,
+  "AIC": -153.0978765347408,
+  "BIC": -141.62597889885964,
+  "params": {
+    ".mean_function.c": [
+      0.13830403847334274,
+      0.17893737327230863
+    ],
+    ".kernel.kernels[0].base.variance": 0.1091344834001412,
+    ".kernel.kernels[0].base.l_min": 2.2785472079092233,
+    ".kernel.kernels[0].base.l_relax": 7.483743478112168,
+    ".kernel.kernels[0].base.width": 29.9501603130821,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.1091344833948767,
+    ".kernel.kernels[1].lengthscales": 2.132033196240539,
+    ".likelihood.variance": 9.441882298316425e-05
+  }
+}

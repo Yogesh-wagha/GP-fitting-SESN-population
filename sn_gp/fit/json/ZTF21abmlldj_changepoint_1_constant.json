@@ -3,15 +3,16 @@
   "kernel": "changepoint_1",
   "mean": "constant",
   "bands_mode": "gri",
-  "left": null,
+  "merge_surveys": false,
+  "left": 50.0,
   "right": 200.0,
   "gap_l": null,
   "gap_r": null,
   "cp_days": null,
-  "t_mean": 36.91570980069906,
-  "t_sd": 44.47619984890627,
-  "w_mean": 0.622163784646039,
-  "w_sd": 0.11557651812532392,
+  "t_mean": 40.26189158739972,
+  "t_sd": 48.125549187039354,
+  "w_mean": 0.6166371968429859,
+  "w_sd": 0.11282991288200524,
   "free_lambda": true,
   "bands": [
     "sdssg",
@@ -22,29 +23,29 @@
     "ztfi"
   ],
   "k": 15,
-  "lnL": 1890.41372507393,
-  "n": 497,
-  "AIC": -3750.82745014786,
-  "BIC": -3687.6985997564107,
+  "lnL": 1072.234011004026,
+  "n": 323,
+  "AIC": -2114.468022008052,
+  "BIC": -2057.803237159712,
   "params": {
     ".mean_function.c": [
-      0.03355010069900367,
-      0.034040772234553755,
-      0.04630287498653973,
-      0.05171108427060634,
-      0.04936628914931541,
-      0.046063607150824096
+      0.027822631912730763,
+      0.026135927071418586,
+      0.03617686535985533,
+      0.04221241921914386,
+      0.0343904956911469,
+      0.04276807257131856
     ],
-    ".kernel.kernels[0].base.kernels[0].variance": 0.07550532329801136,
-    ".kernel.kernels[0].base.kernels[0].lengthscales": 2.550704620268372e-05,
-    ".kernel.kernels[0].base.kernels[1].variance": 0.6305621503529388,
-    ".kernel.kernels[0].base.kernels[1].lengthscales": 0.8226352846271383,
+    ".kernel.kernels[0].base.kernels[0].variance": 0.08403080258345841,
+    ".kernel.kernels[0].base.kernels[0].lengthscales": 0.0022038811037128334,
+    ".kernel.kernels[0].base.kernels[1].variance": 0.9037581498868283,
+    ".kernel.kernels[0].base.kernels[1].lengthscales": 0.8578512435270335,
     ".kernel.kernels[0].base.locations": [
-      -0.6061870106310124
+      -0.6296823643796712
     ],
-    ".kernel.kernels[0].base.steepness": 0.6224619459196226,
-    ".kernel.kernels[1].variance": 0.006401124341260055,
-    ".kernel.kernels[1].lengthscales": 4.949063546253279,
-    ".likelihood.variance": 5.390056366774149e-06
+    ".kernel.kernels[0].base.steepness": 0.7125063007486939,
+    ".kernel.kernels[1].variance": 0.005379764278496006,
+    ".kernel.kernels[1].lengthscales": 1.9804784536986129,
+    ".likelihood.variance": 1.4863292257639247e-05
   }
 }

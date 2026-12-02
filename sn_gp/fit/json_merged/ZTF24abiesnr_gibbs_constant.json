@@ -1,0 +1,42 @@
+{
+  "name": "ZTF24abiesnr",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 8.220698215394545,
+  "t_sd": 11.06699401690328,
+  "w_mean": 0.623897289030488,
+  "w_sd": 0.12090410183943322,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 160.60170983563094,
+  "n": 56,
+  "AIC": -303.2034196712619,
+  "BIC": -284.97525445464555,
+  "params": {
+    ".mean_function.c": [
+      0.07592611002498316,
+      0.08904342770358485,
+      0.07240350677868891
+    ],
+    ".kernel.kernels[0].base.variance": 0.061858353460831225,
+    ".kernel.kernels[0].base.l_min": 0.2521582426721685,
+    ".kernel.kernels[0].base.l_relax": 8.344293718838806,
+    ".kernel.kernels[0].base.width": 30.54152504723512,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.061858353459435474,
+    ".kernel.kernels[1].lengthscales": 1.240652696789457,
+    ".likelihood.variance": 1.3228269364870655e-05
+  }
+}

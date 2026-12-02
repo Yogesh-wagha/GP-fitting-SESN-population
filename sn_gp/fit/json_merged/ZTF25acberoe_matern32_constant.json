@@ -1,0 +1,37 @@
+{
+  "name": "ZTF25acberoe",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 18.035902885331407,
+  "t_sd": 41.00996250349944,
+  "w_mean": 0.6263664053308052,
+  "w_sd": 0.0478825437161442,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 165.4456819956746,
+  "n": 61,
+  "AIC": -318.8913639913492,
+  "BIC": -306.2261208063093,
+  "params": {
+    ".mean_function.c": [
+      0.025452649656360266,
+      0.07388847351726763
+    ],
+    ".kernel.kernels[0].variance": 0.052147623587435306,
+    ".kernel.kernels[0].lengthscales": 0.3717196235939807,
+    ".kernel.kernels[1].variance": 0.05214762358734189,
+    ".kernel.kernels[1].lengthscales": 3.13266565137444,
+    ".likelihood.variance": 0.0001033638279685425
+  }
+}

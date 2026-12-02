@@ -1,0 +1,42 @@
+{
+  "name": "ZTF26abdiqon",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 26.202880769606736,
+  "t_sd": 24.85173524101315,
+  "w_mean": 0.6580817668017103,
+  "w_sd": 0.106244668338509,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 1783.6578645765665,
+  "n": 439,
+  "AIC": -3549.315729153133,
+  "BIC": -3512.5552344354564,
+  "params": {
+    ".mean_function.c": [
+      0.022155440641390082,
+      0.05423180988969181,
+      0.061362113136330526
+    ],
+    ".kernel.kernels[0].base.variance": 0.015714518786564224,
+    ".kernel.kernels[0].base.l_min": 0.07743348038031155,
+    ".kernel.kernels[0].base.l_relax": 12.870761719160488,
+    ".kernel.kernels[0].base.width": 18.28608241925811,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.015714518726691797,
+    ".kernel.kernels[1].lengthscales": 1.4118355522752537,
+    ".likelihood.variance": 7.8825945721999e-06
+  }
+}

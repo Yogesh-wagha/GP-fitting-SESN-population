@@ -1,0 +1,40 @@
+{
+  "name": "ZTF23aapftek",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 67.1449606898721,
+  "t_sd": 135.07145455345773,
+  "w_mean": 0.5617881469542015,
+  "w_sd": 0.08039334206066936,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 23.7504267681049,
+  "n": 10,
+  "AIC": -31.500853536209803,
+  "BIC": -29.080172792257436,
+  "params": {
+    ".mean_function.c": [
+      0.04159402776197512,
+      0.0897997671933503
+    ],
+    ".kernel.kernels[0].base.variance": 0.02642556252103287,
+    ".kernel.kernels[0].base.l_min": 0.011062748876547582,
+    ".kernel.kernels[0].base.l_relax": 13.962327850590667,
+    ".kernel.kernels[0].base.width": 14.535180296670077,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.02642556252214481,
+    ".kernel.kernels[1].lengthscales": 1.8658261512104013,
+    ".likelihood.variance": 8.579742815729436e-05
+  }
+}

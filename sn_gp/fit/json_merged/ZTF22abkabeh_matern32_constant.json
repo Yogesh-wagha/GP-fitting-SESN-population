@@ -1,0 +1,39 @@
+{
+  "name": "ZTF22abkabeh",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.5281080304484621,
+  "t_sd": 12.64830246293199,
+  "w_mean": 0.6159879136417142,
+  "w_sd": 0.10195814803656725,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 857.7422241974023,
+  "n": 235,
+  "AIC": -1701.4844483948045,
+  "BIC": -1677.2673497957953,
+  "params": {
+    ".mean_function.c": [
+      0.01858810376856659,
+      0.048698427850764704,
+      0.08153877584342732
+    ],
+    ".kernel.kernels[0].variance": 0.02849328545672851,
+    ".kernel.kernels[0].lengthscales": 0.8549940814974641,
+    ".kernel.kernels[1].variance": 0.028493285456068995,
+    ".kernel.kernels[1].lengthscales": 1.4711918849899328,
+    ".likelihood.variance": 2.207312005683486e-05
+  }
+}

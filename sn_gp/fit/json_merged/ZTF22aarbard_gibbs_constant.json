@@ -1,0 +1,40 @@
+{
+  "name": "ZTF22aarbard",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 8.022462674915914,
+  "t_sd": 16.20134954145039,
+  "w_mean": 0.5732729101057259,
+  "w_sd": 0.07956877316533906,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 184.2515622910276,
+  "n": 56,
+  "AIC": -352.5031245820552,
+  "BIC": -336.300311056174,
+  "params": {
+    ".mean_function.c": [
+      0.019907954498736488,
+      0.06073326911213167
+    ],
+    ".kernel.kernels[0].base.variance": 0.049386124174666084,
+    ".kernel.kernels[0].base.l_min": 0.6525047217796852,
+    ".kernel.kernels[0].base.l_relax": 11.2077317179511,
+    ".kernel.kernels[0].base.width": 22.286195327172774,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.04938612417865632,
+    ".kernel.kernels[1].lengthscales": 1.8851616536591451,
+    ".likelihood.variance": 2.626483158009042e-05
+  }
+}

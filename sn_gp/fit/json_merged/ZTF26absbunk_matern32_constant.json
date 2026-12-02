@@ -1,0 +1,39 @@
+{
+  "name": "ZTF26absbunk",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -1.1342726831140642,
+  "t_sd": 5.555523807733521,
+  "w_mean": 0.6462095242858333,
+  "w_sd": 0.11476722284101551,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 367.5929840179059,
+  "n": 94,
+  "AIC": -721.1859680358118,
+  "BIC": -703.3829045599218,
+  "params": {
+    ".mean_function.c": [
+      0.02999827219797352,
+      0.04659790509698638,
+      0.052120040534285546
+    ],
+    ".kernel.kernels[0].variance": 0.005465342559851212,
+    ".kernel.kernels[0].lengthscales": 0.003648631533963215,
+    ".kernel.kernels[1].variance": 0.005465342559683512,
+    ".kernel.kernels[1].lengthscales": 1.3069933756939616,
+    ".likelihood.variance": 7.519409115689101e-06
+  }
+}

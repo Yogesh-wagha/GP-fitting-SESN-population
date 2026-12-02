@@ -6631,6 +6631,40 @@
     },
     {
       "obj_id": "ZTF20aattyuz",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 58936.45418980019,
+      "snr": null,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "",
+      "id": 1518024,
+      "altdata": null,
+      "created_at": "2020-11-04T20:41:44.594688",
+      "groups": [
+        {
+          "id": 22,
+          "name": "yssharma",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 41,
+          "name": "Redshift Completeness Factor",
+          "nickname": "rcf",
+          "single_user_group": false
+        }
+      ],
+      "mag": null,
+      "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 20.501699447631836
+    },
+    {
+      "obj_id": "ZTF20aattyuz",
       "ra": 220.6667325,
       "dec": 30.2442001,
       "filter": "ztfr",
@@ -6667,15 +6701,15 @@
       "obj_id": "ZTF20aattyuz",
       "ra": null,
       "dec": null,
-      "filter": "ztfr",
-      "mjd": 58936.45418980019,
+      "filter": "ztfg",
+      "mjd": 58936.467442099936,
       "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 1518024,
+      "id": 1518027,
       "altdata": null,
       "created_at": "2020-11-04T20:41:44.594688",
       "groups": [
@@ -6695,7 +6729,7 @@
       "mag": null,
       "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 20.501699447631836
+      "limiting_mag": 20.709800720214844
     },
     {
       "obj_id": "ZTF20aattyuz",
@@ -6728,40 +6762,6 @@
       ],
       "mag": 18.66710090637207,
       "magerr": 0.08532299846410751,
-      "magsys": "ab",
-      "limiting_mag": 20.709800720214844
-    },
-    {
-      "obj_id": "ZTF20aattyuz",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 58936.467442099936,
-      "snr": null,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 1518027,
-      "altdata": null,
-      "created_at": "2020-11-04T20:41:44.594688",
-      "groups": [
-        {
-          "id": 22,
-          "name": "yssharma",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        }
-      ],
-      "mag": null,
-      "magerr": null,
       "magsys": "ab",
       "limiting_mag": 20.709800720214844
     },
@@ -26430,5 +26430,5 @@
       "limiting_mag": 19.42
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

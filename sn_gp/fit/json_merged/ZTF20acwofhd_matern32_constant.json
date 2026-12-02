@@ -1,0 +1,39 @@
+{
+  "name": "ZTF20acwofhd",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 200.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 41.80680534033981,
+  "t_sd": 42.2231488014343,
+  "w_mean": 0.6434353292436903,
+  "w_sd": 0.09861295576737866,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 1247.667093913693,
+  "n": 393,
+  "AIC": -2481.334187827386,
+  "BIC": -2453.517520544301,
+  "params": {
+    ".mean_function.c": [
+      0.02327821060279601,
+      0.04156397035001785,
+      0.04360386347711463
+    ],
+    ".kernel.kernels[0].variance": 0.035356893265281734,
+    ".kernel.kernels[0].lengthscales": 0.40507351639423594,
+    ".kernel.kernels[1].variance": 0.035356893261237934,
+    ".kernel.kernels[1].lengthscales": 1.5210983063304575,
+    ".likelihood.variance": 6.289851234569265e-05
+  }
+}

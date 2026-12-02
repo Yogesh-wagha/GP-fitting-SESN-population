@@ -1,0 +1,35 @@
+{
+  "name": "ZTF26abazcka",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -4.7750532399892105,
+  "t_sd": 5.766913063228235,
+  "w_mean": 0.6421814890148709,
+  "w_sd": 1.0,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 5,
+  "lnL": 18.410452198259247,
+  "n": 5,
+  "AIC": -26.820904396518493,
+  "BIC": -28.77371483434799,
+  "params": {
+    ".mean_function.c": [
+      0.05507479194832822
+    ],
+    ".kernel.kernels[0].variance": 0.008174288953562099,
+    ".kernel.kernels[0].lengthscales": 1.1888408482275226,
+    ".kernel.kernels[1].variance": 0.008174288953562127,
+    ".kernel.kernels[1].lengthscales": 0.15,
+    ".likelihood.variance": 4.9101838986474e-06
+  }
+}

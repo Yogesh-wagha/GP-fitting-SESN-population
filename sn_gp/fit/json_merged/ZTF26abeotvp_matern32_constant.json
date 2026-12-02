@@ -1,0 +1,39 @@
+{
+  "name": "ZTF26abeotvp",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.9652773921597508,
+  "t_sd": 10.607499631178628,
+  "w_mean": 0.6429653950162811,
+  "w_sd": 0.11660462003726593,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 818.3449674847279,
+  "n": 183,
+  "AIC": -1622.6899349694559,
+  "BIC": -1600.2235318995658,
+  "params": {
+    ".mean_function.c": [
+      0.030845421668813208,
+      0.04853114937592002,
+      0.05661728856889505
+    ],
+    ".kernel.kernels[0].variance": 0.01280705350357117,
+    ".kernel.kernels[0].lengthscales": 0.18794368357443333,
+    ".kernel.kernels[1].variance": 0.012807053377355649,
+    ".kernel.kernels[1].lengthscales": 1.2863984287420271,
+    ".likelihood.variance": 1.4063455886793297e-06
+  }
+}

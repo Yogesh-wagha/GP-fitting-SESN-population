@@ -1,0 +1,40 @@
+{
+  "name": "ZTF20aaurexl",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 24.999806971846144,
+  "t_sd": 21.596463552657234,
+  "w_mean": 0.5862556858422313,
+  "w_sd": 0.07657955986062168,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 152.65561804332515,
+  "n": 46,
+  "AIC": -289.3112360866503,
+  "BIC": -274.6821049147375,
+  "params": {
+    ".mean_function.c": [
+      0.04011581826659764,
+      0.05690500678152287
+    ],
+    ".kernel.kernels[0].base.variance": 0.04486938618483954,
+    ".kernel.kernels[0].base.l_min": 0.4445100535282701,
+    ".kernel.kernels[0].base.l_relax": 0.0007439234195541368,
+    ".kernel.kernels[0].base.width": 70.95198842564527,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.044869386168975484,
+    ".kernel.kernels[1].lengthscales": 1.9587472201852152,
+    ".likelihood.variance": 9.847568502985523e-06
+  }
+}

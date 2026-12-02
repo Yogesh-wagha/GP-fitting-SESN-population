@@ -1,0 +1,40 @@
+{
+  "name": "ZTF24aancgyl",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 12.971934843004197,
+  "t_sd": 21.65364245041976,
+  "w_mean": 0.5962424364087742,
+  "w_sd": 0.0726360198927799,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 98.88866257914908,
+  "n": 49,
+  "AIC": -181.77732515829817,
+  "BIC": -166.64276277341315,
+  "params": {
+    ".mean_function.c": [
+      0.07364543991840708,
+      0.04385471609804096
+    ],
+    ".kernel.kernels[0].base.variance": 0.18457263600789792,
+    ".kernel.kernels[0].base.l_min": 0.804203593190675,
+    ".kernel.kernels[0].base.l_relax": 0.00019344224127477018,
+    ".kernel.kernels[0].base.width": 71.66568377394627,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.18457263602576127,
+    ".kernel.kernels[1].lengthscales": 2.0650911245057104,
+    ".likelihood.variance": 0.0002890692727341853
+  }
+}

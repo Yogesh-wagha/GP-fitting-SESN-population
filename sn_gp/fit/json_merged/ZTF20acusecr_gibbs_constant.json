@@ -1,0 +1,42 @@
+{
+  "name": "ZTF20acusecr",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 3.489410896504806,
+  "t_sd": 14.002956914083947,
+  "w_mean": 0.6439330681480423,
+  "w_sd": 0.10636420216712536,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 241.66127653941953,
+  "n": 58,
+  "AIC": -465.32255307883906,
+  "BIC": -446.7785659839213,
+  "params": {
+    ".mean_function.c": [
+      0.047426194603209605,
+      0.06590606387108182,
+      0.07622324489543504
+    ],
+    ".kernel.kernels[0].base.variance": 0.17233156506300745,
+    ".kernel.kernels[0].base.l_min": 8.150034491869656e-09,
+    ".kernel.kernels[0].base.l_relax": 0.0,
+    ".kernel.kernels[0].base.width": 3699.609967931434,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.17233156899157967,
+    ".kernel.kernels[1].lengthscales": 1.4102489084091623,
+    ".likelihood.variance": 1.0000018674353828e-06
+  }
+}

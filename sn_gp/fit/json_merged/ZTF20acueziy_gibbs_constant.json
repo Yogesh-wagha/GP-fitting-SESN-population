@@ -1,0 +1,42 @@
+{
+  "name": "ZTF20acueziy",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 100.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 8.23909091316717,
+  "t_sd": 12.370573288471563,
+  "w_mean": 0.6086279836924767,
+  "w_sd": 0.10074984204309495,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 207.28373945180573,
+  "n": 61,
+  "AIC": -396.56747890361146,
+  "BIC": -377.56961412605165,
+  "params": {
+    ".mean_function.c": [
+      0.06361457766553041,
+      0.13297764963666495,
+      0.14334434189464362
+    ],
+    ".kernel.kernels[0].base.variance": 0.05312795789535354,
+    ".kernel.kernels[0].base.l_min": 0.2512166296512437,
+    ".kernel.kernels[0].base.l_relax": 7.0068409212279805,
+    ".kernel.kernels[0].base.width": 32.64852638044563,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.053127957898058735,
+    ".kernel.kernels[1].lengthscales": 1.488836081111062,
+    ".likelihood.variance": 3.5674907599483383e-06
+  }
+}

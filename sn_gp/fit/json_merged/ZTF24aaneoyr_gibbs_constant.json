@@ -1,0 +1,40 @@
+{
+  "name": "ZTF24aaneoyr",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 1.305299000004231,
+  "t_sd": 4.256509817872027,
+  "w_mean": 0.5290353038924475,
+  "w_sd": 0.07341893978433556,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 75.69265478918439,
+  "n": 27,
+  "AIC": -135.38530957836878,
+  "BIC": -125.01861465033414,
+  "params": {
+    ".mean_function.c": [
+      0.05295920152630794,
+      0.04224244792989071
+    ],
+    ".kernel.kernels[0].base.variance": 0.023481132294238292,
+    ".kernel.kernels[0].base.l_min": 0.6225712273375259,
+    ".kernel.kernels[0].base.l_relax": 0.0006784921994780806,
+    ".kernel.kernels[0].base.width": 73.51449079836574,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.02348113229753332,
+    ".kernel.kernels[1].lengthscales": 2.043069546367973,
+    ".likelihood.variance": 8.878667861428106e-05
+  }
+}

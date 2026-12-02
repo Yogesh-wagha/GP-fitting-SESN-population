@@ -1,0 +1,37 @@
+{
+  "name": "ZTF22abfuwel",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 19.91950235309439,
+  "t_sd": 19.67563829199,
+  "w_mean": 0.5634865978428074,
+  "w_sd": 0.08037539867560711,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 1053.3015939117734,
+  "n": 284,
+  "AIC": -2094.6031878235467,
+  "BIC": -2072.7093423945794,
+  "params": {
+    ".mean_function.c": [
+      0.05164582552624502,
+      0.08443665739611994
+    ],
+    ".kernel.kernels[0].variance": 0.05555310775954775,
+    ".kernel.kernels[0].lengthscales": 1.1065545213557615,
+    ".kernel.kernels[1].variance": 0.05555310778364505,
+    ".kernel.kernels[1].lengthscales": 1.866242687086329,
+    ".likelihood.variance": 2.06289635283911e-05
+  }
+}

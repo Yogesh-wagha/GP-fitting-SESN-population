@@ -1,0 +1,37 @@
+{
+  "name": "ZTF18aboabxv",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -7.248838943545934,
+  "t_sd": 4.836041595204993,
+  "w_mean": 0.5969602341057444,
+  "w_sd": 0.07229117327231634,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 112.33742916470318,
+  "n": 32,
+  "AIC": -212.67485832940636,
+  "BIC": -203.880442912608,
+  "params": {
+    ".mean_function.c": [
+      0.03886465351215842,
+      0.09071898834424369
+    ],
+    ".kernel.kernels[0].variance": 0.02863159621780686,
+    ".kernel.kernels[0].lengthscales": 2.6643335442970173,
+    ".kernel.kernels[1].variance": 0.02863159621789379,
+    ".kernel.kernels[1].lengthscales": 2.074942115477354,
+    ".likelihood.variance": 2.1035913701225328e-05
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "ZTF24abzsuck",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.914565973702259,
+  "t_sd": 18.74432727810354,
+  "w_mean": 0.625011896504048,
+  "w_sd": 0.11052115559869163,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 127.11082679076833,
+  "n": 46,
+  "AIC": -236.22165358153666,
+  "BIC": -219.7638810131348,
+  "params": {
+    ".mean_function.c": [
+      0.05892694088546231,
+      0.10061006697925075,
+      0.10607926301342908
+    ],
+    ".kernel.kernels[0].base.variance": 0.033799399812990155,
+    ".kernel.kernels[0].base.l_min": 0.10990920903828637,
+    ".kernel.kernels[0].base.l_relax": 16.788379749422273,
+    ".kernel.kernels[0].base.width": 7.227012049852142,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.033799399812976035,
+    ".kernel.kernels[1].lengthscales": 1.357206221627452,
+    ".likelihood.variance": 2.4855867299428827e-05
+  }
+}

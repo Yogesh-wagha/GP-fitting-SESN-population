@@ -1,0 +1,38 @@
+{
+  "name": "ZTF25acignog",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 10.268529399971563,
+  "t_sd": 4.7436475752253555,
+  "w_mean": 0.6421814890148709,
+  "w_sd": 1.0,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 7,
+  "lnL": 24.885130213917655,
+  "n": 9,
+  "AIC": -35.77026042783531,
+  "BIC": -34.38968838648177,
+  "params": {
+    ".mean_function.c": [
+      0.08172939645581354
+    ],
+    ".kernel.kernels[0].base.variance": 0.05575905106271577,
+    ".kernel.kernels[0].base.l_min": 0.7868172269883517,
+    ".kernel.kernels[0].base.l_relax": 0.00017097514790547985,
+    ".kernel.kernels[0].base.width": 73.2110770844644,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.05575905106913228,
+    ".kernel.kernels[1].lengthscales": 0.15,
+    ".likelihood.variance": 1.1423146175013095e-05
+  }
+}

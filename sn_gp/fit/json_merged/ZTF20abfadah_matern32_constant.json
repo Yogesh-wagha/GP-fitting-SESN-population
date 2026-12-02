@@ -1,0 +1,37 @@
+{
+  "name": "ZTF20abfadah",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 9.31591564917547,
+  "t_sd": 21.89048719510805,
+  "w_mean": 0.5586559388219678,
+  "w_sd": 0.08033230184614504,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 287.6828983474138,
+  "n": 77,
+  "AIC": -563.3657966948276,
+  "BIC": -549.3029641637055,
+  "params": {
+    ".mean_function.c": [
+      0.026457678735281764,
+      0.028983317618401106
+    ],
+    ".kernel.kernels[0].variance": 0.029187943848664265,
+    ".kernel.kernels[0].lengthscales": 1.6214556560601454,
+    ".kernel.kernels[1].variance": 0.029187943848820452,
+    ".kernel.kernels[1].lengthscales": 1.8672438925911115,
+    ".likelihood.variance": 1.3726560818589476e-05
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "ZTF26aajowek",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.180366125809503,
+  "t_sd": 17.927215963746647,
+  "w_mean": 0.642375758705106,
+  "w_sd": 0.11585531992162532,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 173.58440919995766,
+  "n": 70,
+  "AIC": -329.1688183999153,
+  "BIC": -308.93236122147107,
+  "params": {
+    ".mean_function.c": [
+      0.08119088724315676,
+      0.12818370119897618,
+      0.139992134094343
+    ],
+    ".kernel.kernels[0].base.variance": 0.07973236037233783,
+    ".kernel.kernels[0].base.l_min": 0.5862218061724889,
+    ".kernel.kernels[0].base.l_relax": 12.891465522283212,
+    ".kernel.kernels[0].base.width": 17.655070172908797,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.07973236037959448,
+    ".kernel.kernels[1].lengthscales": 1.2947182753582065,
+    ".likelihood.variance": 0.00012042358274571877
+  }
+}

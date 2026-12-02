@@ -3240,8 +3240,20 @@
       "created_at": "2020-11-15T12:29:41.020520",
       "groups": [
         {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
           "id": 3,
           "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 20,
+          "name": "ampelbot-jvs",
           "nickname": null,
           "single_user_group": true
         },
@@ -3298,52 +3310,6 @@
       "magerr": 0.16974100470542908,
       "magsys": "ab",
       "limiting_mag": 20.642200469970703
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4821987,
-      "dec": 36.9457902,
-      "filter": "ztfg",
-      "mjd": 59165.51553239999,
-      "snr": 6.396443688619462,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2249737,
-      "altdata": null,
-      "created_at": "2020-11-12T16:36:39.686113",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 20,
-          "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.95638656616211,
-      "magerr": 0.16974060237407682,
-      "magsys": "ab",
-      "limiting_mag": 20.642162322998047
     },
     {
       "obj_id": "ZTF20acpzaoa",
@@ -3544,8 +3510,20 @@
       "created_at": "2020-11-21T05:09:35.316685",
       "groups": [
         {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
           "id": 3,
           "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 20,
+          "name": "ampelbot-jvs",
           "nickname": null,
           "single_user_group": true
         },
@@ -3580,6 +3558,12 @@
           "single_user_group": false
         },
         {
+          "id": 65,
+          "name": "Weizmann_Test",
+          "nickname": "WIS_Test",
+          "single_user_group": false
+        },
+        {
           "id": 214,
           "name": "Treasures Caltech",
           "nickname": "au-caltech",
@@ -3600,18 +3584,18 @@
     {
       "obj_id": "ZTF20acpzaoa",
       "ra": 167.4822839,
-      "dec": 36.9457839,
+      "dec": 36.9457813,
       "filter": "ztfg",
-      "mjd": 59168.509189799894,
-      "snr": 7.824934096059655,
+      "mjd": 59168.51011569984,
+      "snr": 7.296467384837718,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 2395961,
+      "id": 2705060,
       "altdata": null,
-      "created_at": "2020-11-15T13:04:36.114677",
+      "created_at": "2020-11-17T12:01:37.481412",
       "groups": [
         {
           "id": 1,
@@ -3632,54 +3616,8 @@
           "single_user_group": true
         },
         {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
-          "single_user_group": false
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 65,
-          "name": "Weizmann_Test",
-          "nickname": "WIS_Test",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.51665687561035,
-      "magerr": 0.13875339925289154,
-      "magsys": "ab",
-      "limiting_mag": 20.484939575195312
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822839,
-      "dec": 36.9457813,
-      "filter": "ztfg",
-      "mjd": 59168.51011569984,
-      "snr": 7.296467384837718,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2705060,
-      "altdata": null,
-      "created_at": "2020-11-17T12:01:37.481412",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
+          "id": 36,
+          "name": "jnordin",
           "nickname": null,
           "single_user_group": true
         },
@@ -3730,70 +3668,6 @@
       "magerr": 0.1488029956817627,
       "magsys": "ab",
       "limiting_mag": 20.415300369262695
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822839,
-      "dec": 36.9457813,
-      "filter": "ztfg",
-      "mjd": 59168.51011569984,
-      "snr": 7.296450579473876,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2391880,
-      "altdata": null,
-      "created_at": "2020-11-15T12:29:41.020520",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 20,
-          "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 36,
-          "name": "jnordin",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.614877700805664,
-      "magerr": 0.14880333840847015,
-      "magsys": "ab",
-      "limiting_mag": 20.415321350097656
     },
     {
       "obj_id": "ZTF20acpzaoa",
@@ -3976,8 +3850,20 @@
       "created_at": "2020-11-21T08:43:39.142736",
       "groups": [
         {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
           "id": 3,
           "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 20,
+          "name": "ampelbot-jvs",
           "nickname": null,
           "single_user_group": true
         },
@@ -4028,64 +3914,6 @@
       "magerr": 0.1241850033402443,
       "magsys": "ab",
       "limiting_mag": 20.577600479125977
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.482287,
-      "dec": 36.945781,
-      "filter": "ztfg",
-      "mjd": 59170.4875810002,
-      "snr": 8.742885199188263,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2705061,
-      "altdata": null,
-      "created_at": "2020-11-17T12:01:37.481412",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 20,
-          "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.5220947265625,
-      "magerr": 0.12418511509895325,
-      "magsys": "ab",
-      "limiting_mag": 20.577621459960938
     },
     {
       "obj_id": "ZTF20acpzaoa",
@@ -4350,8 +4178,20 @@
       "created_at": "2020-11-21T09:30:13.394626",
       "groups": [
         {
+          "id": 1,
+          "name": "Sitewide Group",
+          "nickname": null,
+          "single_user_group": false
+        },
+        {
           "id": 3,
           "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 20,
+          "name": "ampelbot-jvs",
           "nickname": null,
           "single_user_group": true
         },
@@ -4405,19 +4245,19 @@
     },
     {
       "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822675,
-      "dec": 36.9457193,
-      "filter": "ztfg",
-      "mjd": 59173.486944399774,
-      "snr": 9.235806372306907,
+      "ra": 167.4822475,
+      "dec": 36.9457898,
+      "filter": "ztfr",
+      "mjd": 59173.53064810019,
+      "snr": 8.844596892868092,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 2876680,
+      "id": 2964551,
       "altdata": null,
-      "created_at": "2020-11-21T08:43:39.142736",
+      "created_at": "2020-11-23T15:07:47.565966",
       "groups": [
         {
           "id": 1,
@@ -4434,58 +4274,6 @@
         {
           "id": 20,
           "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
-          "single_user_group": false
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.503450393676758,
-      "magerr": 0.11755727231502533,
-      "magsys": "ab",
-      "limiting_mag": 20.3883113861084
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822475,
-      "dec": 36.9457898,
-      "filter": "ztfr",
-      "mjd": 59173.53064810019,
-      "snr": 8.844596892868092,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2964551,
-      "altdata": null,
-      "created_at": "2020-11-23T15:07:47.565966",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
           "nickname": null,
           "single_user_group": true
         },
@@ -4539,19 +4327,19 @@
     },
     {
       "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822475,
-      "dec": 36.9457898,
+      "ra": 167.4822415,
+      "dec": 36.9457438,
       "filter": "ztfr",
-      "mjd": 59173.53064810019,
-      "snr": 8.844629638496412,
+      "mjd": 59173.531122699846,
+      "snr": 6.935174384659218,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 2878460,
+      "id": 3752363,
       "altdata": null,
-      "created_at": "2020-11-21T09:30:13.394626",
+      "created_at": "2020-11-30T13:19:42.014930",
       "groups": [
         {
           "id": 1,
@@ -4593,58 +4381,6 @@
           "id": 61,
           "name": "Dima's Lab",
           "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        }
-      ],
-      "mag": 18.682350158691406,
-      "magerr": 0.12275654822587967,
-      "magsys": "ab",
-      "limiting_mag": 19.379650115966797
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822415,
-      "dec": 36.9457438,
-      "filter": "ztfr",
-      "mjd": 59173.531122699846,
-      "snr": 6.935174384659218,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 3752363,
-      "altdata": null,
-      "created_at": "2020-11-30T13:19:42.014930",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
           "single_user_group": false
         },
         {
@@ -4670,76 +4406,6 @@
       "magerr": 0.15655499696731567,
       "magsys": "ab",
       "limiting_mag": 19.208099365234375
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822415,
-      "dec": 36.9457438,
-      "filter": "ztfr",
-      "mjd": 59173.531122699846,
-      "snr": 6.935180325575685,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2868313,
-      "altdata": null,
-      "created_at": "2020-11-21T05:09:35.316685",
-      "groups": [
-        {
-          "id": 1,
-          "name": "Sitewide Group",
-          "nickname": null,
-          "single_user_group": false
-        },
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 20,
-          "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
-          "single_user_group": false
-        },
-        {
-          "id": 61,
-          "name": "Dima's Lab",
-          "nickname": "dlab",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        }
-      ],
-      "mag": 18.787752151489258,
-      "magerr": 0.15655486285686493,
-      "magsys": "ab",
-      "limiting_mag": 19.208087921142578
     },
     {
       "obj_id": "ZTF20acpzaoa",
@@ -4822,70 +4488,6 @@
       "created_at": "2020-11-26T14:00:59.074364",
       "groups": [
         {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        },
-        {
-          "id": 214,
-          "name": "Treasures Caltech",
-          "nickname": "au-caltech",
-          "single_user_group": false
-        },
-        {
-          "id": 215,
-          "name": "Treasures",
-          "nickname": "au",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.629499435424805,
-      "magerr": 0.11189699918031694,
-      "magsys": "ab",
-      "limiting_mag": 20.568700790405273
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.48227,
-      "dec": 36.9457606,
-      "filter": "ztfg",
-      "mjd": 59176.499849500135,
-      "snr": 9.702983697992433,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 2958528,
-      "altdata": null,
-      "created_at": "2020-11-23T12:49:11.834820",
-      "groups": [
-        {
           "id": 1,
           "name": "Sitewide Group",
           "nickname": null,
@@ -4932,12 +4534,24 @@
           "name": "AmpelGroup_test1",
           "nickname": "AGt1",
           "single_user_group": false
+        },
+        {
+          "id": 214,
+          "name": "Treasures Caltech",
+          "nickname": "au-caltech",
+          "single_user_group": false
+        },
+        {
+          "id": 215,
+          "name": "Treasures",
+          "nickname": "au",
+          "single_user_group": false
         }
       ],
-      "mag": 19.629497528076172,
-      "magerr": 0.11189714819192886,
+      "mag": 19.629499435424805,
+      "magerr": 0.11189699918031694,
       "magsys": "ab",
-      "limiting_mag": 20.56869125366211
+      "limiting_mag": 20.568700790405273
     },
     {
       "obj_id": "ZTF20acpzaoa",
@@ -5313,15 +4927,15 @@
       "dec": 36.9457698,
       "filter": "ztfg",
       "mjd": 59179.48708330002,
-      "snr": 6.283364519535832,
+      "snr": 6.283377523999451,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 3204373,
+      "id": 3852150,
       "altdata": null,
-      "created_at": "2020-11-26T12:14:04.876135",
+      "created_at": "2020-12-01T12:23:35.235120",
       "groups": [
         {
           "id": 1,
@@ -5338,64 +4952,6 @@
         {
           "id": 20,
           "name": "ampelbot-jvs",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        },
-        {
-          "id": 43,
-          "name": "Census of the Local Universe Caltech",
-          "nickname": "clu",
-          "single_user_group": false
-        },
-        {
-          "id": 49,
-          "name": "Infant Supernovae",
-          "nickname": "infant",
-          "single_user_group": false
-        },
-        {
-          "id": 63,
-          "name": "AmpelGroup_test1",
-          "nickname": "AGt1",
-          "single_user_group": false
-        },
-        {
-          "id": 214,
-          "name": "Treasures Caltech",
-          "nickname": "au-caltech",
-          "single_user_group": false
-        }
-      ],
-      "mag": 19.7489070892334,
-      "magerr": 0.1727953553199768,
-      "magsys": "ab",
-      "limiting_mag": 20.496570587158203
-    },
-    {
-      "obj_id": "ZTF20acpzaoa",
-      "ra": 167.4822375,
-      "dec": 36.9457698,
-      "filter": "ztfg",
-      "mjd": 59179.48708330002,
-      "snr": 6.283377523999451,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 3852150,
-      "altdata": null,
-      "created_at": "2020-12-01T12:23:35.235120",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
           "nickname": null,
           "single_user_group": true
         },
@@ -19414,5 +18970,5 @@
       "limiting_mag": 18.95
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

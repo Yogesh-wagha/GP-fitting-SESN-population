@@ -1,0 +1,39 @@
+{
+  "name": "ZTF25abyrwhz",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 200.0,
+  "right": 600.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 33.349920178660874,
+  "t_sd": 36.15842005856684,
+  "w_mean": 0.5748016723983462,
+  "w_sd": 0.09296666808528399,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 648.0851188838282,
+  "n": 210,
+  "AIC": -1282.1702377676563,
+  "BIC": -1258.740485052634,
+  "params": {
+    ".mean_function.c": [
+      0.06331236896435127,
+      0.05657156846321372,
+      0.05816112986071609
+    ],
+    ".kernel.kernels[0].variance": 0.059325267430866746,
+    ".kernel.kernels[0].lengthscales": 0.7320382800239001,
+    ".kernel.kernels[1].variance": 0.05932526743029885,
+    ".kernel.kernels[1].lengthscales": 1.6134815099794246,
+    ".likelihood.variance": 5.675629538045305e-05
+  }
+}

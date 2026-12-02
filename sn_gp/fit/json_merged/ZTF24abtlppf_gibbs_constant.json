@@ -1,0 +1,40 @@
+{
+  "name": "ZTF24abtlppf",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 200.0,
+  "right": 600.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -19.40109003771028,
+  "t_sd": 16.93038610773351,
+  "w_mean": 0.5552697678682013,
+  "w_sd": 0.08012864769715626,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 120.41012182105241,
+  "n": 37,
+  "AIC": -224.82024364210483,
+  "BIC": -211.93290034095102,
+  "params": {
+    ".mean_function.c": [
+      0.05662680778547955,
+      0.07299900515682145
+    ],
+    ".kernel.kernels[0].base.variance": 0.027909376593042882,
+    ".kernel.kernels[0].base.l_min": 1.7339728131202592,
+    ".kernel.kernels[0].base.l_relax": 0.0001062296621168637,
+    ".kernel.kernels[0].base.width": 75.8780509300186,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.027909376600444406,
+    ".kernel.kernels[1].lengthscales": 1.8719896605134327,
+    ".likelihood.variance": 4.465916870438747e-05
+  }
+}

@@ -33,13 +33,13 @@ RUN_PY  = os.path.join(HERE, "run.py")
 FIGS    = os.path.join(HERE, "figs")
 
 GP_SN   = os.path.expanduser("~/GP_SN")
-BTS_LIST = os.path.join(GP_SN, "BTS.csv")
+BTS_LIST = os.path.join(GP_SN, "BTS_SESN.csv")
 CUTS_CSV = os.path.join(GP_SN, "review_site", "manual_cuts.csv")
 RESULTS  = os.path.join(GP_SN, "fit_results")
 SELECTED = os.path.join(RESULTS, "selected_events.csv")
 METRICS  = os.path.join(RESULTS, "fit_metrics.csv")
 
-N_EVENTS = 200
+N_EVENTS = 800
 SEED     = 41
 TIMEOUT  = 900          # seconds per single fit
 
@@ -114,12 +114,13 @@ def select_events(cuts):
     return sorted([z for z in names if csv_exists(z)])
 
 
-def fit_one(name, mean, kernel, cuts, dry=False, force=False, bands="gri"):
+def fit_one(name, mean, kernel, cuts, dry=False, force=False, bands="gri", merge=False):
     info = cuts.get(name, {})
     cmd = [sys.executable, RUN_PY, "--name", name,
            "--kernel", kernel, "--mean_func", mean, "--bands", bands]
     if info.get("lower"): cmd += ["--left", info["lower"]]
     if info.get("upper"): cmd += ["--right", info["upper"]]
+    if merge: cmd += ["--merge-surveys"]
     tag = "" if bands == "gri" else "_all"
     jpath = os.path.join(config.JSON_DIR, f"{name}_{kernel}_{mean}{tag}.json")
     if os.path.exists(jpath) and not force:
@@ -186,9 +187,13 @@ def main():
                     help="fit only these ZTFIDs (space-separated); overrides the full pool")
     ap.add_argument("--kernels", nargs="+", default=None,
                     help="restrict to these kernels (default: all four)")
+    ap.add_argument("--merge-surveys", action="store_true",
+                    help="fit with SDSS g/r/i merged into ZTF g/r/i (into json_merged/)")
     ap.add_argument("--force", action="store_true",
                     help="re-fit even if the JSON already exists (overwrite)")
     args = ap.parse_args()
+    if args.merge_surveys and not config.JSON_DIR.rstrip("/").endswith("_merged"):
+        config.JSON_DIR += "_merged"                 # cache check looks in the merged folder
 
     cuts = load_cuts()
     events = select_events(cuts)
@@ -215,7 +220,7 @@ def main():
             for kern in kernels_use:
                 done += 1
                 st = fit_one(z, "constant", kern, cuts,
-                             force=args.force, bands=args.bands)
+                             force=args.force, bands=args.bands, merge=args.merge_surveys)
                 print(f"[{done}/{total}] {z}  {kern}  -> {st}", flush=True)
         return
 
@@ -245,9 +250,12 @@ def main():
     for z in events:
         for mean, kernel in CONFIGS:
             done += 1
-            st = fit_one(z, mean, kernel, cuts, dry=args.dry_run)
+            st = fit_one(z, mean, kernel, cuts, dry=args.dry_run,
+                         force=args.force, bands=args.bands, merge=args.merge_surveys)
             print(f"[{done}/{total}] {z}  {mean}+{kernel}  -> {st}", flush=True)
 
+    if args.merge_surveys:
+        return                     # metrics / best-fit CSVs belong to the normal run only
     if not args.dry_run:
         compile_metrics(events)
 

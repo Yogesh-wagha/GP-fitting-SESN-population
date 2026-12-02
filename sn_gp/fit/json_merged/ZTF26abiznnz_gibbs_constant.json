@@ -1,0 +1,40 @@
+{
+  "name": "ZTF26abiznnz",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 9.805273612885065,
+  "t_sd": 22.124006469730002,
+  "w_mean": 0.5810372570250661,
+  "w_sd": 0.07805486025330859,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 823.5985126127066,
+  "n": 213,
+  "AIC": -1631.1970252254132,
+  "BIC": -1604.3066878997379,
+  "params": {
+    ".mean_function.c": [
+      0.028320293738833244,
+      0.06786692063413856
+    ],
+    ".kernel.kernels[0].base.variance": 0.02610932623190417,
+    ".kernel.kernels[0].base.l_min": 0.12988414939348975,
+    ".kernel.kernels[0].base.l_relax": 16.171146994470643,
+    ".kernel.kernels[0].base.width": 8.762750287200399,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.026109326275442414,
+    ".kernel.kernels[1].lengthscales": 1.9217253033726596,
+    ".likelihood.variance": 1.208334010199933e-05
+  }
+}

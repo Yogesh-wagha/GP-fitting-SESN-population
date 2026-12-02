@@ -1,0 +1,37 @@
+{
+  "name": "ZTF25ablulax",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.7568883566403973,
+  "t_sd": 30.109106282189277,
+  "w_mean": 0.573707664546793,
+  "w_sd": 0.07950480833285303,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 1201.1257535960262,
+  "n": 317,
+  "AIC": -2390.2515071920525,
+  "BIC": -2367.6980965487887,
+  "params": {
+    ".mean_function.c": [
+      0.0321653418265999,
+      0.046144590592895385
+    ],
+    ".kernel.kernels[0].variance": 0.0213955614336275,
+    ".kernel.kernels[0].lengthscales": 0.6094041422745188,
+    ".kernel.kernels[1].variance": 0.021395561432175123,
+    ".kernel.kernels[1].lengthscales": 1.886678342421925,
+    ".likelihood.variance": 2.0126711971842197e-05
+  }
+}

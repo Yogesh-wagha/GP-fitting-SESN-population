@@ -1,0 +1,42 @@
+{
+  "name": "ZTF25abecbib",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 8.052658956891808,
+  "t_sd": 16.53316177004435,
+  "w_mean": 0.5773078056270978,
+  "w_sd": 0.09381819212075397,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 771.0858489369609,
+  "n": 226,
+  "AIC": -1524.1716978739219,
+  "BIC": -1493.3868828804714,
+  "params": {
+    ".mean_function.c": [
+      0.07828338950248545,
+      0.07862457148867426,
+      0.07683768101440223
+    ],
+    ".kernel.kernels[0].base.variance": 0.036051800513165894,
+    ".kernel.kernels[0].base.l_min": 0.3766424711892008,
+    ".kernel.kernels[0].base.l_relax": 0.0002721053056151746,
+    ".kernel.kernels[0].base.width": 77.93815830532061,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.03605180052103127,
+    ".kernel.kernels[1].lengthscales": 1.5988370337272548,
+    ".likelihood.variance": 3.599387914443983e-05
+  }
+}

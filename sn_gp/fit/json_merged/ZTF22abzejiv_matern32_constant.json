@@ -1,0 +1,35 @@
+{
+  "name": "ZTF22abzejiv",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -0.5514965557174745,
+  "t_sd": 11.532735173359136,
+  "w_mean": 0.6421814890148709,
+  "w_sd": 1.0,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 5,
+  "lnL": 21.15709317489527,
+  "n": 9,
+  "AIC": -32.31418634979054,
+  "BIC": -31.32806346310944,
+  "params": {
+    ".mean_function.c": [
+      0.09448699255895553
+    ],
+    ".kernel.kernels[0].variance": 0.05007706750564296,
+    ".kernel.kernels[0].lengthscales": 0.7925678964256385,
+    ".kernel.kernels[1].variance": 0.05007706750559127,
+    ".kernel.kernels[1].lengthscales": 0.15,
+    ".likelihood.variance": 6.093712017700118e-05
+  }
+}

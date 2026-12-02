@@ -1,0 +1,40 @@
+{
+  "name": "ZTF22aaemoot",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 7.860475034668175,
+  "t_sd": 14.737928060275259,
+  "w_mean": 0.5679722501896377,
+  "w_sd": 0.08015513904209298,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 52.079168416413786,
+  "n": 26,
+  "AIC": -88.15833683282757,
+  "BIC": -78.09356452865572,
+  "params": {
+    ".mean_function.c": [
+      0.2861592212936779,
+      0.3533542768794109
+    ],
+    ".kernel.kernels[0].base.variance": 0.15531605945730706,
+    ".kernel.kernels[0].base.l_min": 1.1575081485339425,
+    ".kernel.kernels[0].base.l_relax": 12.274603246286764,
+    ".kernel.kernels[0].base.width": 19.023239856100975,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.15531605946139557,
+    ".kernel.kernels[1].lengthscales": 1.8713709662611702,
+    ".likelihood.variance": 0.0001861418754707895
+  }
+}

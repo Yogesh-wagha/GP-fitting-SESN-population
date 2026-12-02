@@ -1,0 +1,37 @@
+{
+  "name": "ZTF26aaptong",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 44.12791877224635,
+  "t_sd": 26.349319008469998,
+  "w_mean": 0.5726521120975353,
+  "w_sd": 0.07965590818670151,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 641.1291538911405,
+  "n": 185,
+  "AIC": -1270.258307782281,
+  "BIC": -1250.936172831811,
+  "params": {
+    ".mean_function.c": [
+      0.04629489807532141,
+      0.09037069551701364
+    ],
+    ".kernel.kernels[0].variance": 0.06836424103672221,
+    ".kernel.kernels[0].lengthscales": 0.3194119421748577,
+    ".kernel.kernels[1].variance": 0.06836424106844531,
+    ".kernel.kernels[1].lengthscales": 1.883099488972274,
+    ".likelihood.variance": 9.677868399168334e-06
+  }
+}

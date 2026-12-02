@@ -1,0 +1,40 @@
+{
+  "name": "ZTF24abcuuro",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.638375999999849,
+  "t_sd": 15.426428069993735,
+  "w_mean": 0.531294120655327,
+  "w_sd": 0.07438550804939989,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 104.38373912789334,
+  "n": 29,
+  "AIC": -192.76747825578667,
+  "BIC": -181.82911161589487,
+  "params": {
+    ".mean_function.c": [
+      0.03459614601599024,
+      0.057938360285675596
+    ],
+    ".kernel.kernels[0].base.variance": 0.01997765730220846,
+    ".kernel.kernels[0].base.l_min": 0.2896562039063635,
+    ".kernel.kernels[0].base.l_relax": 3.230334465118884e-05,
+    ".kernel.kernels[0].base.width": 80.36083130815041,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.019977657298302746,
+    ".kernel.kernels[1].lengthscales": 2.0165218190132417,
+    ".likelihood.variance": 6.466884923089113e-06
+  }
+}

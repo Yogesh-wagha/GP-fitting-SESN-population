@@ -1,0 +1,40 @@
+{
+  "name": "ZTF24abbsuhu",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 12.211476741971733,
+  "t_sd": 10.545566034881197,
+  "w_mean": 0.5237070901886213,
+  "w_sd": 0.07080199547541331,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 45.82114884475526,
+  "n": 19,
+  "AIC": -75.64229768951051,
+  "BIC": -68.08678585617899,
+  "params": {
+    ".mean_function.c": [
+      0.032338824251858855,
+      -0.0010765915391884706
+    ],
+    ".kernel.kernels[0].base.variance": 0.1927497036321371,
+    ".kernel.kernels[0].base.l_min": 0.8414764638862984,
+    ".kernel.kernels[0].base.l_relax": 5.800511437196014e-05,
+    ".kernel.kernels[0].base.width": 73.80880043517386,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.19274970368416006,
+    ".kernel.kernels[1].lengthscales": 2.1185843561724043,
+    ".likelihood.variance": 1.0411804086488015e-05
+  }
+}

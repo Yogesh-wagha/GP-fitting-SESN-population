@@ -1,0 +1,41 @@
+{
+  "name": "ZTF19ackjene",
+  "kernel": "changepoint_1",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 14.779594912425637,
+  "t_sd": 21.85756456809763,
+  "w_mean": 0.6421814890148709,
+  "w_sd": 1.0,
+  "free_lambda": false,
+  "bands": [
+    "ztfr"
+  ],
+  "k": 9,
+  "lnL": 15.721415274866143,
+  "n": 8,
+  "AIC": -13.442830549732285,
+  "BIC": -12.727856674613765,
+  "params": {
+    ".mean_function.c": [
+      0.017536641870123694
+    ],
+    ".kernel.kernels[0].base.kernels[0].variance": 14.867219748494655,
+    ".kernel.kernels[0].base.kernels[0].lengthscales": 2.230005814861778,
+    ".kernel.kernels[0].base.kernels[1].variance": 1.5451182364426542e-11,
+    ".kernel.kernels[0].base.kernels[1].lengthscales": 6.134347928985263,
+    ".kernel.kernels[0].base.locations": [
+      -0.21967455088564264
+    ],
+    ".kernel.kernels[0].base.steepness": 2.2428701572692016,
+    ".kernel.kernels[1].variance": 0.014481987998307166,
+    ".kernel.kernels[1].lengthscales": 0.15,
+    ".likelihood.variance": 2.6186879357192914e-05
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "ZTF18abvkmgw",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.49231549982419787,
+  "t_sd": 4.124832908859228,
+  "w_mean": 0.5665171670754173,
+  "w_sd": 0.08025413270590447,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 66.44320612175915,
+  "n": 17,
+  "AIC": -116.8864122435183,
+  "BIC": -110.22070549106857,
+  "params": {
+    ".mean_function.c": [
+      0.06383462594081775,
+      0.07906042064907043
+    ],
+    ".kernel.kernels[0].base.variance": 0.02355952023236694,
+    ".kernel.kernels[0].base.l_min": 0.03301520035207679,
+    ".kernel.kernels[0].base.l_relax": 15.363588220349062,
+    ".kernel.kernels[0].base.width": 11.113838576386039,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.023559520230360943,
+    ".kernel.kernels[1].lengthscales": 1.8690626257177676,
+    ".likelihood.variance": 1.0000000092706936e-06
+  }
+}

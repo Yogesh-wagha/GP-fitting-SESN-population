@@ -1,0 +1,40 @@
+{
+  "name": "ZTF25abzyzac",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -11.010296477890012,
+  "t_sd": 16.553216903621745,
+  "w_mean": 0.5758250796949536,
+  "w_sd": 0.07915841058861275,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 203.8699018076705,
+  "n": 63,
+  "AIC": -391.739803615341,
+  "BIC": -374.59472580420874,
+  "params": {
+    ".mean_function.c": [
+      0.02894290724302571,
+      0.026466012514105595
+    ],
+    ".kernel.kernels[0].base.variance": 0.06146702937916001,
+    ".kernel.kernels[0].base.l_min": 1.333915036448331,
+    ".kernel.kernels[0].base.l_relax": 0.0007317775088569853,
+    ".kernel.kernels[0].base.width": 68.84130891103925,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.061467029314266834,
+    ".kernel.kernels[1].lengthscales": 1.8949344597070281,
+    ".likelihood.variance": 4.397551566782221e-05
+  }
+}

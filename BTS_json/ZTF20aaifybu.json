@@ -11631,40 +11631,6 @@
     },
     {
       "obj_id": "ZTF20aaifybu",
-      "ra": 248.5520873,
-      "dec": 37.0977074,
-      "filter": "ztfr",
-      "mjd": 58936.51498840004,
-      "snr": 4.853406572760307,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "",
-      "id": 1655405,
-      "altdata": null,
-      "created_at": "2020-11-04T21:28:31.184734",
-      "groups": [
-        {
-          "id": 22,
-          "name": "yssharma",
-          "nickname": null,
-          "single_user_group": true
-        },
-        {
-          "id": 41,
-          "name": "Redshift Completeness Factor",
-          "nickname": "rcf",
-          "single_user_group": false
-        }
-      ],
-      "mag": 20.02989959716797,
-      "magerr": 0.22370600700378418,
-      "magsys": "ab",
-      "limiting_mag": 20.330400466918945
-    },
-    {
-      "obj_id": "ZTF20aaifybu",
       "ra": null,
       "dec": null,
       "filter": "ztfr",
@@ -11694,6 +11660,40 @@
       ],
       "mag": null,
       "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 20.330400466918945
+    },
+    {
+      "obj_id": "ZTF20aaifybu",
+      "ra": 248.5520873,
+      "dec": 37.0977074,
+      "filter": "ztfr",
+      "mjd": 58936.51498840004,
+      "snr": 4.853406572760307,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "",
+      "id": 1655405,
+      "altdata": null,
+      "created_at": "2020-11-04T21:28:31.184734",
+      "groups": [
+        {
+          "id": 22,
+          "name": "yssharma",
+          "nickname": null,
+          "single_user_group": true
+        },
+        {
+          "id": 41,
+          "name": "Redshift Completeness Factor",
+          "nickname": "rcf",
+          "single_user_group": false
+        }
+      ],
+      "mag": 20.02989959716797,
+      "magerr": 0.22370600700378418,
       "magsys": "ab",
       "limiting_mag": 20.330400466918945
     },
@@ -46418,5 +46418,5 @@
       "limiting_mag": 19.84
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

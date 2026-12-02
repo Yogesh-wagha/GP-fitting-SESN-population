@@ -3,8 +3,8 @@
   "kernel": "gibbs",
   "mean": "constant",
   "bands_mode": "gri",
-  "left": null,
-  "right": null,
+  "left": 50.0,
+  "right": 150.0,
   "gap_l": null,
   "gap_r": null,
   "cp_days": null,
@@ -19,23 +19,23 @@
     "ztfi"
   ],
   "k": 9,
-  "lnL": 1003.4816481999903,
+  "lnL": 1003.4816481985936,
   "n": 310,
-  "AIC": -1988.9632963999807,
-  "BIC": -1955.334145722668,
+  "AIC": -1988.9632963971872,
+  "BIC": -1955.3341457198744,
   "params": {
     ".mean_function.c": [
-      0.05339580817804051,
-      0.09255029317013987,
-      0.10960841314725266
+      0.05339581317403624,
+      0.09255031104997485,
+      0.10960840825143532
     ],
-    ".kernel.kernels[0].base.variance": 0.05405911390626823,
-    ".kernel.kernels[0].base.l_min": 0.31954240990144206,
-    ".kernel.kernels[0].base.l_relax": 13.551277587696696,
-    ".kernel.kernels[0].base.width": 16.303981507896328,
+    ".kernel.kernels[0].base.variance": 0.054059115808662586,
+    ".kernel.kernels[0].base.l_min": 0.3195423867456211,
+    ".kernel.kernels[0].base.l_relax": 13.551279607656118,
+    ".kernel.kernels[0].base.width": 16.303975693586143,
     ".kernel.kernels[0].base.t_peak": 0.0,
-    ".kernel.kernels[1].variance": 0.0540591138935431,
+    ".kernel.kernels[1].variance": 0.05405911583230661,
     ".kernel.kernels[1].lengthscales": 1.5851753472844399,
-    ".likelihood.variance": 5.179714660606263e-05
+    ".likelihood.variance": 5.1797147547159385e-05
   }
 }

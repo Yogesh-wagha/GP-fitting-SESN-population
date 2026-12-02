@@ -1,0 +1,39 @@
+{
+  "name": "ZTF21aannoix",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 26.0604168070804,
+  "t_sd": 27.10274229389272,
+  "w_mean": 0.6192024397333868,
+  "w_sd": 0.10943343902187044,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 132.42982089187112,
+  "n": 56,
+  "AIC": -250.85964178374223,
+  "BIC": -236.68217994859617,
+  "params": {
+    ".mean_function.c": [
+      0.07607205753758495,
+      0.08716996869785403,
+      0.11877163338803805
+    ],
+    ".kernel.kernels[0].variance": 0.09180014181309856,
+    ".kernel.kernels[0].lengthscales": 1.0390751239101368,
+    ".kernel.kernels[1].variance": 0.09180014181220118,
+    ".kernel.kernels[1].lengthscales": 1.3706962089533006,
+    ".likelihood.variance": 6.637692337198134e-05
+  }
+}

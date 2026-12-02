@@ -656,34 +656,6 @@
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
-      "origin": "None",
-      "id": 662182198,
-      "altdata": null,
-      "created_at": "2025-01-03T09:48:48.434069",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": null,
-      "magerr": null,
-      "magsys": "ab",
-      "limiting_mag": 19.800100326538086
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 60667.50314809987,
-      "snr": null,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
       "origin": "fp",
       "id": 667562532,
       "altdata": null,
@@ -706,6 +678,34 @@
       "magerr": null,
       "magsys": "ab",
       "limiting_mag": 19.8001
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 60667.50314809987,
+      "snr": null,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 662182198,
+      "altdata": null,
+      "created_at": "2025-01-03T09:48:48.434069",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": null,
+      "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 19.800100326538086
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -746,34 +746,6 @@
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
-      "origin": "None",
-      "id": 662182199,
-      "altdata": null,
-      "created_at": "2025-01-03T09:48:48.434077",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": null,
-      "magerr": null,
-      "magsys": "ab",
-      "limiting_mag": 19.429500579833984
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 60667.541631899774,
-      "snr": null,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
       "origin": "fp",
       "id": 667562533,
       "altdata": null,
@@ -801,17 +773,17 @@
       "obj_id": "ZTF25aaaeykb",
       "ra": null,
       "dec": null,
-      "filter": "ztfg",
-      "mjd": 60668.50564809982,
+      "filter": "ztfr",
+      "mjd": 60667.541631899774,
       "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "None",
-      "id": 662182200,
+      "id": 662182199,
       "altdata": null,
-      "created_at": "2025-01-03T09:48:48.434085",
+      "created_at": "2025-01-03T09:48:48.434077",
       "groups": [
         {
           "id": 3,
@@ -823,7 +795,7 @@
       "mag": null,
       "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 18.557899475097656
+      "limiting_mag": 19.429500579833984
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -858,6 +830,34 @@
       "magerr": null,
       "magsys": "ab",
       "limiting_mag": 18.5579
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 60668.50564809982,
+      "snr": null,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 662182200,
+      "altdata": null,
+      "created_at": "2025-01-03T09:48:48.434085",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": null,
+      "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 18.557899475097656
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -1719,6 +1719,34 @@
       "dec": null,
       "filter": "ztfg",
       "mjd": 60676.48355320003,
+      "snr": 8.352621244125293,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "alert_fp",
+      "id": 662182216,
+      "altdata": "NaN",
+      "created_at": "2025-01-03T09:48:48.547706",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.45900378220566,
+      "magerr": 0.1299874821358346,
+      "magsys": "ab",
+      "limiting_mag": 20.016135742473992
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 60676.48355320003,
       "snr": 8.13202298289307,
       "instrument_id": 1,
       "instrument_name": "ZTF",
@@ -1746,34 +1774,6 @@
       "magerr": 0.13351366653071917,
       "magsys": "ab",
       "limiting_mag": 19.643
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 60676.48355320003,
-      "snr": 8.352621244125293,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "alert_fp",
-      "id": 662182216,
-      "altdata": "NaN",
-      "created_at": "2025-01-03T09:48:48.547706",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.45900378220566,
-      "magerr": 0.1299874821358346,
-      "magsys": "ab",
-      "limiting_mag": 20.016135742473992
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -1997,62 +1997,6 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283168,
-      "dec": 8.1805456,
-      "filter": "ztfg",
-      "mjd": 60678.39997689985,
-      "snr": 6.094026697786677,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663109196,
-      "altdata": null,
-      "created_at": "2025-01-05T09:20:19.870930",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.144800399478836,
-      "magerr": 0.17816400527954102,
-      "magsys": "ab",
-      "limiting_mag": 19.35963626995045
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283168,
-      "dec": 8.1805456,
-      "filter": "ztfg",
-      "mjd": 60678.39997689985,
-      "snr": 6.094010897496404,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 662182209,
-      "altdata": null,
-      "created_at": "2025-01-03T09:48:48.434156",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.144790955085696,
-      "magerr": 0.178164467215538,
-      "magsys": "ab",
-      "limiting_mag": 19.359624010510665
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
       "ra": null,
       "dec": null,
       "filter": "ztfg",
@@ -2087,19 +2031,19 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfr",
-      "mjd": 60678.52457180014,
-      "snr": null,
+      "ra": 175.4283168,
+      "dec": 8.1805456,
+      "filter": "ztfg",
+      "mjd": 60678.39997689985,
+      "snr": 6.094026697786677,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "None",
-      "id": 663109197,
+      "id": 663109196,
       "altdata": null,
-      "created_at": "2025-01-05T09:20:19.870973",
+      "created_at": "2025-01-05T09:20:19.870930",
       "groups": [
         {
           "id": 3,
@@ -2108,10 +2052,10 @@
           "single_user_group": true
         }
       ],
-      "mag": null,
-      "magerr": null,
+      "mag": 19.144800399478836,
+      "magerr": 0.17816400527954102,
       "magsys": "ab",
-      "limiting_mag": 17.498300552368164
+      "limiting_mag": 19.35963626995045
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -2146,6 +2090,34 @@
       "magerr": null,
       "magsys": "ab",
       "limiting_mag": 17.4983
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": null,
+      "dec": null,
+      "filter": "ztfr",
+      "mjd": 60678.52457180014,
+      "snr": null,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 663109197,
+      "altdata": null,
+      "created_at": "2025-01-05T09:20:19.870973",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": null,
+      "magerr": null,
+      "magsys": "ab",
+      "limiting_mag": 17.498300552368164
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -2483,34 +2455,6 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283303,
-      "dec": 8.1805336,
-      "filter": "ztfr",
-      "mjd": 60680.38159719994,
-      "snr": 7.3469706346116315,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663109198,
-      "altdata": null,
-      "created_at": "2025-01-05T09:20:19.870984",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.69617652136718,
-      "magerr": 0.1477801203727722,
-      "magsys": "ab",
-      "limiting_mag": 19.114022270526117
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
       "ra": 175.4283435,
       "dec": 8.1804833,
       "filter": "ztfr",
@@ -2536,34 +2480,6 @@
       "magerr": 0.2106319963932037,
       "magsys": "ab",
       "limiting_mag": 18.5707758931607
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283435,
-      "dec": 8.1804833,
-      "filter": "ztfr",
-      "mjd": 60680.392835599836,
-      "snr": 5.154662703882061,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663120985,
-      "altdata": null,
-      "created_at": "2025-01-05T09:45:57.250482",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.537655041621765,
-      "magerr": 0.210631862282753,
-      "magsys": "ab",
-      "limiting_mag": 18.570730661845424
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -2598,34 +2514,6 @@
       "magerr": 0.07681198333179629,
       "magsys": "ab",
       "limiting_mag": 19.9039
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282299,
-      "dec": 8.1805071,
-      "filter": "ztfg",
-      "mjd": 60680.424641199876,
-      "snr": 7.022793631954886,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663135465,
-      "altdata": null,
-      "created_at": "2025-01-05T10:23:03.303154",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.16042934724483,
-      "magerr": 0.1546017527580261,
-      "magsys": "ab",
-      "limiting_mag": 19.52927910305277
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -2793,62 +2681,6 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283103,
-      "dec": 8.1804853,
-      "filter": "ztfg",
-      "mjd": 60682.40187499998,
-      "snr": 8.84918364128375,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663759839,
-      "altdata": null,
-      "created_at": "2025-01-07T09:49:49.316014",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.20274564612155,
-      "magerr": 0.12269337475299834,
-      "magsys": "ab",
-      "limiting_mag": 19.822578654839962
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283103,
-      "dec": 8.1804853,
-      "filter": "ztfg",
-      "mjd": 60682.40187499998,
-      "snr": 8.84921050979081,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663778483,
-      "altdata": null,
-      "created_at": "2025-01-07T10:12:52.471812",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.20270010571801,
-      "magerr": 0.1226930022239685,
-      "magsys": "ab",
-      "limiting_mag": 19.82253641101922
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
       "ra": null,
       "dec": null,
       "filter": "ztfg",
@@ -2880,6 +2712,34 @@
       "magerr": 0.07109325951978661,
       "magsys": "ab",
       "limiting_mag": 20.2009
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": 175.4283103,
+      "dec": 8.1804853,
+      "filter": "ztfg",
+      "mjd": 60682.40187499998,
+      "snr": 8.84921050979081,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 663778483,
+      "altdata": null,
+      "created_at": "2025-01-07T10:12:52.471812",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.20270010571801,
+      "magerr": 0.1226930022239685,
+      "magsys": "ab",
+      "limiting_mag": 19.82253641101922
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -2942,34 +2802,6 @@
       "magerr": 0.06846374479505635,
       "magsys": "ab",
       "limiting_mag": 20.0583
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282667,
-      "dec": 8.1805339,
-      "filter": "ztfg",
-      "mjd": 60682.4186689998,
-      "snr": 7.79262322153272,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 663778484,
-      "altdata": null,
-      "created_at": "2025-01-07T10:12:52.471853",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.215927571127807,
-      "magerr": 0.1393287181854248,
-      "magsys": "ab",
-      "limiting_mag": 19.6977117560939
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -3165,34 +2997,6 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282886,
-      "dec": 8.180544,
-      "filter": "ztfr",
-      "mjd": 60684.381018499844,
-      "snr": 9.130663185746666,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 664293171,
-      "altdata": null,
-      "created_at": "2025-01-09T09:21:40.306454",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.68629471388934,
-      "magerr": 0.1189109906554222,
-      "magsys": "ab",
-      "limiting_mag": 19.340125509823217
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
       "ra": 175.4283672,
       "dec": 8.1805215,
       "filter": "ztfr",
@@ -3218,34 +3022,6 @@
       "magerr": 0.11337800323963165,
       "magsys": "ab",
       "limiting_mag": 19.345763809746167
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4283672,
-      "dec": 8.1805215,
-      "filter": "ztfr",
-      "mjd": 60684.39922450017,
-      "snr": 9.576242712018598,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 664297784,
-      "altdata": null,
-      "created_at": "2025-01-09T09:43:14.544440",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.64019051079793,
-      "magerr": 0.11337810009717941,
-      "magsys": "ab",
-      "limiting_mag": 19.34575336203004
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -3899,34 +3675,6 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4284591,
-      "dec": 8.1803818,
-      "filter": "ztfg",
-      "mjd": 60687.500451399945,
-      "snr": 3.24767352343568,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 666005843,
-      "altdata": null,
-      "created_at": "2025-01-16T09:35:31.402400",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.233101189713317,
-      "magerr": 0.3343119919300079,
-      "magsys": "ab",
-      "limiting_mag": 18.76460709075118
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
       "ra": null,
       "dec": null,
       "filter": "ztfg",
@@ -3986,6 +3734,34 @@
       "magerr": 0.1776100563464005,
       "magsys": "ab",
       "limiting_mag": 19.0364
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": 175.4284591,
+      "dec": 8.1803818,
+      "filter": "ztfg",
+      "mjd": 60687.500451399945,
+      "snr": 3.24767352343568,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 666005843,
+      "altdata": null,
+      "created_at": "2025-01-16T09:35:31.402400",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 19.233101189713317,
+      "magerr": 0.3343119919300079,
+      "magsys": "ab",
+      "limiting_mag": 18.76460709075118
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -4552,34 +4328,6 @@
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
-      "origin": "None",
-      "id": 666005847,
-      "altdata": null,
-      "created_at": "2025-01-16T09:35:31.402466",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": null,
-      "magerr": null,
-      "magsys": "ab",
-      "limiting_mag": 18.764999389648438
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": null,
-      "dec": null,
-      "filter": "ztfg",
-      "mjd": 60691.351041700225,
-      "snr": null,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
       "origin": "fp",
       "id": 667562549,
       "altdata": null,
@@ -4605,19 +4353,19 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282658,
-      "dec": 8.1804581,
-      "filter": "ztfr",
-      "mjd": 60691.393391199876,
-      "snr": 5.00127212313531,
+      "ra": null,
+      "dec": null,
+      "filter": "ztfg",
+      "mjd": 60691.351041700225,
+      "snr": null,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "None",
-      "id": 666008822,
+      "id": 666005847,
       "altdata": null,
-      "created_at": "2025-01-16T10:02:49.347099",
+      "created_at": "2025-01-16T09:35:31.402466",
       "groups": [
         {
           "id": 3,
@@ -4626,38 +4374,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 19.01090067294592,
-      "magerr": 0.21709200739860532,
+      "mag": null,
+      "magerr": null,
       "magsys": "ab",
-      "limiting_mag": 19.011176875839983
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282658,
-      "dec": 8.1804581,
-      "filter": "ztfr",
-      "mjd": 60691.393391199876,
-      "snr": 5.001272809708466,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 666005848,
-      "altdata": null,
-      "created_at": "2025-01-16T09:35:31.402502",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.01085902225735,
-      "magerr": 0.21709197759628296,
-      "magsys": "ab",
-      "limiting_mag": 19.011135374200947
+      "limiting_mag": 18.764999389648438
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -4695,19 +4415,19 @@
     },
     {
       "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282906,
-      "dec": 8.1805309,
+      "ra": 175.4282658,
+      "dec": 8.1804581,
       "filter": "ztfr",
-      "mjd": 60691.41254629986,
-      "snr": 6.9448001208758905,
+      "mjd": 60691.393391199876,
+      "snr": 5.00127212313531,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "None",
-      "id": 667439064,
+      "id": 666008822,
       "altdata": null,
-      "created_at": "2025-01-20T09:36:44.939917",
+      "created_at": "2025-01-16T10:02:49.347099",
       "groups": [
         {
           "id": 3,
@@ -4716,38 +4436,10 @@
           "single_user_group": true
         }
       ],
-      "mag": 18.9403002240472,
-      "magerr": 0.15633800625801086,
+      "mag": 19.01090067294592,
+      "magerr": 0.21709200739860532,
       "magsys": "ab",
-      "limiting_mag": 19.29702459013716
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282906,
-      "dec": 8.1805309,
-      "filter": "ztfr",
-      "mjd": 60691.41254629986,
-      "snr": 6.944790853799341,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 666008823,
-      "altdata": null,
-      "created_at": "2025-01-16T10:02:49.347141",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 18.940264118282084,
-      "magerr": 0.15633821487426755,
-      "magsys": "ab",
-      "limiting_mag": 19.29698703557481
+      "limiting_mag": 19.011176875839983
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -4776,6 +4468,34 @@
       "magerr": 0.11101169670416537,
       "magsys": "ab",
       "limiting_mag": 19.655907232052094
+    },
+    {
+      "obj_id": "ZTF25aaaeykb",
+      "ra": 175.4282906,
+      "dec": 8.1805309,
+      "filter": "ztfr",
+      "mjd": 60691.41254629986,
+      "snr": 6.9448001208758905,
+      "instrument_id": 1,
+      "instrument_name": "ZTF",
+      "ra_unc": null,
+      "dec_unc": null,
+      "origin": "None",
+      "id": 667439064,
+      "altdata": null,
+      "created_at": "2025-01-20T09:36:44.939917",
+      "groups": [
+        {
+          "id": 3,
+          "name": "kowalski-bot",
+          "nickname": null,
+          "single_user_group": true
+        }
+      ],
+      "mag": 18.9403002240472,
+      "magerr": 0.15633800625801086,
+      "magsys": "ab",
+      "limiting_mag": 19.29702459013716
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -4940,34 +4660,6 @@
       "magerr": 0.10831585350652187,
       "magsys": "ab",
       "limiting_mag": 19.5282
-    },
-    {
-      "obj_id": "ZTF25aaaeykb",
-      "ra": 175.4282788,
-      "dec": 8.1804908,
-      "filter": "ztfr",
-      "mjd": 60695.39385419991,
-      "snr": 6.361163578124839,
-      "instrument_id": 1,
-      "instrument_name": "ZTF",
-      "ra_unc": null,
-      "dec_unc": null,
-      "origin": "None",
-      "id": 667439065,
-      "altdata": null,
-      "created_at": "2025-01-20T09:36:44.939958",
-      "groups": [
-        {
-          "id": 3,
-          "name": "kowalski-bot",
-          "nickname": null,
-          "single_user_group": true
-        }
-      ],
-      "mag": 19.209541475531385,
-      "magerr": 0.17068201303482053,
-      "magsys": "ab",
-      "limiting_mag": 19.470957873835292
     },
     {
       "obj_id": "ZTF25aaaeykb",
@@ -5172,5 +4864,5 @@
       "limiting_mag": 19.739052805611237
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

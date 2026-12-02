@@ -1,0 +1,40 @@
+{
+  "name": "ZTF25aboftol",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 20.081006458556526,
+  "t_sd": 26.27207140224518,
+  "w_mean": 0.5741112139853991,
+  "w_sd": 0.07944325941594041,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 437.2416192680446,
+  "n": 137,
+  "AIC": -858.4832385360892,
+  "BIC": -835.1233911294642,
+  "params": {
+    ".mean_function.c": [
+      0.03597272703742003,
+      0.06668331343681402
+    ],
+    ".kernel.kernels[0].base.variance": 0.04106247798147487,
+    ".kernel.kernels[0].base.l_min": 0.6722121600680304,
+    ".kernel.kernels[0].base.l_relax": 0.0003492253249293009,
+    ".kernel.kernels[0].base.width": 74.45822307360952,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.04106247799596179,
+    ".kernel.kernels[1].lengthscales": 1.8881400524448053,
+    ".likelihood.variance": 5.9381943705491166e-05
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "ZTF24aapfbql",
+  "kernel": "changepoint_1",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.4014218561179895,
+  "t_sd": 18.068994502849826,
+  "w_mean": 0.5690247271364355,
+  "w_sd": 0.08899412205705756,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 11,
+  "lnL": 870.3652306968138,
+  "n": 208,
+  "AIC": -1718.7304613936276,
+  "BIC": -1682.0175425169132,
+  "params": {
+    ".mean_function.c": [
+      0.023141393517116107,
+      0.020936199688997348,
+      0.023523920453421134
+    ],
+    ".kernel.kernels[0].base.kernels[0].variance": 7.192996947552062e-05,
+    ".kernel.kernels[0].base.kernels[0].lengthscales": 0.0017062605504685696,
+    ".kernel.kernels[0].base.kernels[1].variance": 3.497502059581965,
+    ".kernel.kernels[0].base.kernels[1].lengthscales": 5.491144454612614,
+    ".kernel.kernels[0].base.locations": [
+      -0.575469400674922
+    ],
+    ".kernel.kernels[0].base.steepness": 2.4282949325581296,
+    ".kernel.kernels[1].variance": 0.00030973969223052785,
+    ".kernel.kernels[1].lengthscales": 1.685504576401453,
+    ".likelihood.variance": 1.0726486644288413e-05
+  }
+}

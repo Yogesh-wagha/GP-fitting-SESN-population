@@ -1,0 +1,39 @@
+{
+  "name": "ZTF24aarbequ",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 1.6343560915284474,
+  "t_sd": 4.3352865048893,
+  "w_mean": 0.5752221598555068,
+  "w_sd": 0.10069913992014265,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 335.59244210048405,
+  "n": 93,
+  "AIC": -657.1848842009681,
+  "BIC": -639.4566877488953,
+  "params": {
+    ".mean_function.c": [
+      0.04789584626045633,
+      0.043395484746560076,
+      0.042348737650609786
+    ],
+    ".kernel.kernels[0].variance": 0.03386149380291167,
+    ".kernel.kernels[0].lengthscales": 0.4635038221195161,
+    ".kernel.kernels[1].variance": 0.0338614937916962,
+    ".kernel.kernels[1].lengthscales": 1.4895857116451476,
+    ".likelihood.variance": 9.880465252652712e-06
+  }
+}

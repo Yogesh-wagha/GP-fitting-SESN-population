@@ -1,0 +1,40 @@
+{
+  "name": "ZTF25abzudli",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 6.262020593887428,
+  "t_sd": 17.58118453818731,
+  "w_mean": 0.6070094018633281,
+  "w_sd": 0.06646899692433753,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 46.568422611068684,
+  "n": 32,
+  "AIC": -77.13684522213737,
+  "BIC": -65.41095799973955,
+  "params": {
+    ".mean_function.c": [
+      0.05232619563205768,
+      0.1103511223707703
+    ],
+    ".kernel.kernels[0].base.variance": 0.05119316987968008,
+    ".kernel.kernels[0].base.l_min": 0.6398783468984844,
+    ".kernel.kernels[0].base.l_relax": 14.237957040054601,
+    ".kernel.kernels[0].base.width": 13.948722782646309,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.05119316987962623,
+    ".kernel.kernels[1].lengthscales": 2.256691193501037,
+    ".likelihood.variance": 0.00227125643847394
+  }
+}

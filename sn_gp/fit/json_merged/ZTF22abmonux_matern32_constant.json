@@ -1,0 +1,39 @@
+{
+  "name": "ZTF22abmonux",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 2.816150402029894,
+  "t_sd": 13.141819744407744,
+  "w_mean": 0.6294467412559541,
+  "w_sd": 0.11624148716689395,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 173.167552011307,
+  "n": 54,
+  "AIC": -332.335104022614,
+  "BIC": -318.4122156966641,
+  "params": {
+    ".mean_function.c": [
+      0.06179073321286755,
+      0.14455295930367631,
+      0.13959280493450762
+    ],
+    ".kernel.kernels[0].variance": 0.04103244163798086,
+    ".kernel.kernels[0].lengthscales": 2.685624067317643e-16,
+    ".kernel.kernels[1].variance": 0.041032441639288986,
+    ".kernel.kernels[1].lengthscales": 1.2904170761738207,
+    ".likelihood.variance": 1.000000021988202e-06
+  }
+}

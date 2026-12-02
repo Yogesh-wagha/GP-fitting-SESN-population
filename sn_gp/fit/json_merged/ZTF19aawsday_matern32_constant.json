@@ -1,0 +1,37 @@
+{
+  "name": "ZTF19aawsday",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 13.896687771310619,
+  "t_sd": 19.603488942937478,
+  "w_mean": 0.5847576732572498,
+  "w_sd": 0.07704213333687845,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 114.04418620216732,
+  "n": 28,
+  "AIC": -216.08837240433465,
+  "BIC": -208.09514534328343,
+  "params": {
+    ".mean_function.c": [
+      0.04868005068994032,
+      0.08734644154891737
+    ],
+    ".kernel.kernels[0].variance": 0.037259057902397454,
+    ".kernel.kernels[0].lengthscales": 0.8938124859115573,
+    ".kernel.kernels[1].variance": 0.037259057902403935,
+    ".kernel.kernels[1].lengthscales": 1.9469865838748541,
+    ".likelihood.variance": 1.0001106166349792e-06
+  }
+}

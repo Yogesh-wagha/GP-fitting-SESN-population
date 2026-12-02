@@ -1,0 +1,40 @@
+{
+  "name": "ZTF18adaykvg",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 0.3120215668665575,
+  "t_sd": 0.47203097363629365,
+  "w_mean": 0.5885859276410912,
+  "w_sd": 0.07579556977779867,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 63.30503784904861,
+  "n": 18,
+  "AIC": -110.61007569809722,
+  "BIC": -103.48710163492791,
+  "params": {
+    ".mean_function.c": [
+      0.18816642050908228,
+      0.13405473446973237
+    ],
+    ".kernel.kernels[0].base.variance": 2.975798511810212e-06,
+    ".kernel.kernels[0].base.l_min": 2.746114526703845,
+    ".kernel.kernels[0].base.l_relax": 14.775396029099358,
+    ".kernel.kernels[0].base.width": 12.553094555490556,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 2.97579850996633e-06,
+    ".kernel.kernels[1].lengthscales": 1.9790074860541071,
+    ".likelihood.variance": 5.161086266538626e-05
+  }
+}

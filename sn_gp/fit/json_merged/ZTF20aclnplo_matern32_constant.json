@@ -1,0 +1,37 @@
+{
+  "name": "ZTF20aclnplo",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 30.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 5.22110445722631,
+  "t_sd": 13.822050160158817,
+  "w_mean": 0.5790152916814879,
+  "w_sd": 0.07852588701968875,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 215.63066567738394,
+  "n": 56,
+  "AIC": -419.2613313547679,
+  "BIC": -407.10922121035696,
+  "params": {
+    ".mean_function.c": [
+      0.11257631023716484,
+      0.2118296028317946
+    ],
+    ".kernel.kernels[0].variance": 0.0888311631869528,
+    ".kernel.kernels[0].lengthscales": 0.6508380084705588,
+    ".kernel.kernels[1].variance": 0.08883116323234523,
+    ".kernel.kernels[1].lengthscales": 1.9101980976335942,
+    ".likelihood.variance": 1.0000000869864531e-06
+  }
+}

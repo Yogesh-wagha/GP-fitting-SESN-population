@@ -1,0 +1,37 @@
+{
+  "name": "ZTF19aatesgp",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 33.24087247712725,
+  "t_sd": 18.74084439407613,
+  "w_mean": 0.5741563534250738,
+  "w_sd": 0.0794362443496523,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 6,
+  "lnL": 162.96834758628066,
+  "n": 52,
+  "AIC": -313.9366951725613,
+  "BIC": -302.2292328610728,
+  "params": {
+    ".mean_function.c": [
+      0.11404935717587761,
+      0.8222375814879886
+    ],
+    ".kernel.kernels[0].variance": 0.5306813407706396,
+    ".kernel.kernels[0].lengthscales": 1.2764231801637436,
+    ".kernel.kernels[1].variance": 0.5306813414642909,
+    ".kernel.kernels[1].lengthscales": 1.888306795318132,
+    ".likelihood.variance": 1.0000000499688245e-06
+  }
+}

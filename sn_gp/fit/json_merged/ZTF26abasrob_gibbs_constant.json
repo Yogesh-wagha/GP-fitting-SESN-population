@@ -1,0 +1,40 @@
+{
+  "name": "ZTF26abasrob",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": -5.78079174064947,
+  "t_sd": 4.706241189541121,
+  "w_mean": 0.5588106157667694,
+  "w_sd": 0.08033818367197293,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 105.08552994938884,
+  "n": 27,
+  "AIC": -194.17105989877768,
+  "BIC": -183.80436497074305,
+  "params": {
+    ".mean_function.c": [
+      0.02905036748573989,
+      0.04569094657991086
+    ],
+    ".kernel.kernels[0].base.variance": 0.012739779080458927,
+    ".kernel.kernels[0].base.l_min": 0.7204967152637904,
+    ".kernel.kernels[0].base.l_relax": 15.353782237475567,
+    ".kernel.kernels[0].base.width": 11.138923456356205,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.012739779081266868,
+    ".kernel.kernels[1].lengthscales": 1.8671071854507153,
+    ".likelihood.variance": 6.57248331255947e-06
+  }
+}

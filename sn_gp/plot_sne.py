@@ -216,6 +216,170 @@ def _apply_exclusions(df, extra=None):
               f"{sorted(df.loc[drop, 'ZTFID'].astype(str))}")
     return df[~drop].copy()
 
+# ================================================================== COMPARE
+# --compare NAME [NAME ...]: overlay events from other surveys, fitted and
+# measured by external.py with the same pipeline, on the population plots.
+COMPARE = None                                    # DataFrame of compared events (main sets it)
+EXT_COLORS = ["#FFD600", "#00E5FF", "#FF4081", "#76FF03", "#FF9100"]
+
+
+def _num(v):
+    v = pd.to_numeric(v, errors="coerce")
+    return float(v) if pd.notna(v) else np.nan
+
+
+def _load_compare(names):
+    if not os.path.exists(config.EXT_MEAS):
+        raise SystemExit(f"missing {config.EXT_MEAS} -- run external.py first")
+    e = pd.read_csv(config.EXT_MEAS)
+    e = e[e["ZTFID"].astype(str).isin(names)]
+    missing = sorted(set(names) - set(e["ZTFID"].astype(str)))
+    if missing:
+        raise SystemExit(f"not measured yet: {missing} -- run external.py for them")
+    return e.set_index(e["ZTFID"].astype(str)).loc[names].reset_index(drop=True)
+
+
+def _ext_rows():
+    if COMPARE is None:
+        return []
+    return [(r, EXT_COLORS[j % len(EXT_COLORS)], str(r["ZTFID"]))
+            for j, (_, r) in enumerate(COMPARE.iterrows())]
+
+
+def _ext_value(r, p):
+    """Value of parameter p for a compared event; falls back to its lower limit."""
+    v = _num(r.get(p["col"]))
+    if np.isfinite(v):
+        return v, False
+    if p.get("ll"):
+        v = _num(r.get(p["ll"]))
+        if np.isfinite(v):
+            return v, True
+    return np.nan, False
+
+
+def _ext_points(ax, xp, yp):
+    """A big star for each compared event on a scatter; returns legend handles."""
+    handles = []
+    for r, col, name in _ext_rows():
+        x, xl = _ext_value(r, xp)
+        y, yl = _ext_value(r, yp)
+        if not (np.isfinite(x) and np.isfinite(y)):
+            print(f"   {name}: no {xp['col']} / {yp['col']} -> not drawn")
+            continue
+        h = ax.scatter([x], [y], marker="*", s=650, color=col, edgecolor="black",
+                       linewidth=1.4, zorder=10,
+                       label=name + (" (lower limit)" if (xl or yl) else ""))
+        ax.annotate(name, (x, y), xytext=(9, 9), textcoords="offset points",
+                    fontsize=12, fontweight="bold", zorder=11)
+        handles.append(h)
+    return handles
+
+
+def _ext_percentiles(df, xp, types, name, v, lim):
+    """Print where a compared event's value falls within each class."""
+    vals = _finite(df, xp["col"])
+    if xp.get("lim") and xp["lim"] in df.columns:
+        vals = vals[~df[xp["lim"]].fillna(False).astype(bool)]
+    note = "  (magnitudes: below = brighter)" if xp["is_mag"] else ""
+    print(f"   {name}: {xp['col']} = {v:.4g}{' (lower limit)' if lim else ''}"
+          f" -- share of each class below this value{note}:")
+    for t in TYPE_ORDER:
+        if t not in types:
+            continue
+        d = vals[df.loc[vals.index, "type"] == t].dropna()
+        if len(d):
+            print(f"      {_label(t):8s} {100 * (d < v).mean():5.1f}%   (n={len(d)})")
+
+
+def _ext_vlines(ax, xp, df, types):
+    """A vertical line for each compared event on a histogram / CDF."""
+    for r, col, name in _ext_rows():
+        v, lim = _ext_value(r, xp)
+        if not np.isfinite(v):
+            print(f"   {name}: no {xp['col']} -> not drawn")
+            continue
+        ax.axvline(v, color="black", lw=3.6, zorder=9)
+        ax.axvline(v, color=col, lw=2.0, zorder=10,
+                   label=name + (" (lower limit)" if lim else ""))
+        ax.text(v, 0.98, f" {name}", transform=ax.get_xaxis_transform(), rotation=90,
+                va="top", ha="right", fontsize=10, fontweight="bold", zorder=11)
+        _ext_percentiles(df, xp, types, name, v, lim)
+
+
+def _ext_normalise(y, r, df, cols, normalise, iref):
+    """Normalise a compared event's colour track the same way as the population."""
+    if normalise == "event":
+        return y - y[iref] if np.isfinite(y[iref]) else np.full_like(y, np.nan)
+    if normalise == "class":
+        same = df[df["type"] == r.get("type")]
+        ref = _finite(same, cols[iref]).median() if len(same) else np.nan
+        return y - (ref if np.isfinite(ref) else y[iref])
+    return y
+
+
+def _ext_tracks(ax, df, levels, cols, normalise, iref):
+    """Each compared event's colour track on a colour-track plot."""
+    for r, col, name in _ext_rows():
+        y = _ext_normalise(np.array([_num(r.get(c)) for c in cols]), r, df, cols, normalise, iref)
+        ok = np.isfinite(y)
+        if ok.sum() < 2:
+            print(f"   {name}: fewer than 2 colour stages -> track not drawn")
+            continue
+        ax.plot(levels[ok], y[ok], color="black", lw=4.8, zorder=8)
+        ax.plot(levels[ok], y[ok], color=col, lw=2.4, marker="o", ms=4, mec="black",
+                mew=0.6, zorder=9, label=name)
+
+
+def _ext_points_html(fig, xp, yp):
+    import plotly.graph_objects as go
+    for r, col, name in _ext_rows():
+        x, xl = _ext_value(r, xp)
+        y, yl = _ext_value(r, yp)
+        if not (np.isfinite(x) and np.isfinite(y)):
+            print(f"   {name}: no {xp['col']} / {yp['col']} -> not drawn")
+            continue
+        fig.add_trace(go.Scatter(
+            x=[x], y=[y], mode="markers+text", text=[name], textposition="top right",
+            textfont=dict(size=14, color="black"),
+            name=name + (" (lower limit)" if (xl or yl) else ""),
+            marker=dict(symbol="star", size=26, color=col, line=dict(width=1.6, color="black")),
+            hovertemplate=(f"<b>{name}</b><br>type: {r.get('type', '')}"
+                           f"<br>z: {_num(r.get('z')):.4f}"
+                           f"<br>{_plain(xp['label'])}: %{{x:.3f}}"
+                           f"<br>{_plain(yp['label'])}: %{{y:.3f}}<extra></extra>")))
+
+
+def _ext_vlines_html(fig, xp, df, types):
+    for r, col, name in _ext_rows():
+        v, lim = _ext_value(r, xp)
+        if not np.isfinite(v):
+            print(f"   {name}: no {xp['col']} -> not drawn")
+            continue
+        fig.add_vline(x=v, line=dict(color="black", width=6))
+        fig.add_vline(x=v, line=dict(color=col, width=3),
+                      annotation_text=name + (" (lower limit)" if lim else ""),
+                      annotation_position="top", annotation_font=dict(size=14))
+        _ext_percentiles(df, xp, types, name, v, lim)
+
+
+def _ext_tracks_html(fig, df, levels, cols, normalise, iref):
+    import plotly.graph_objects as go
+    for r, col, name in _ext_rows():
+        y = _ext_normalise(np.array([_num(r.get(c)) for c in cols]), r, df, cols, normalise, iref)
+        ok = np.isfinite(y)
+        if ok.sum() < 2:
+            print(f"   {name}: fewer than 2 colour stages -> track not drawn")
+            continue
+        fig.add_trace(go.Scatter(x=levels[ok], y=y[ok], mode="lines", showlegend=False,
+                                 line=dict(color="black", width=8), hoverinfo="skip"))
+        fig.add_trace(go.Scatter(
+            x=levels[ok], y=y[ok], mode="lines+markers", name=name,
+            line=dict(color=col, width=4),
+            marker=dict(size=7, color=col, line=dict(width=1, color="black")),
+            hovertemplate=f"<b>{name}</b><br>stage %{{x:+.1f}}<br>g-r %{{y:.3f}}<extra></extra>"))
+
+
 # ------------------------------------------------------------------ plot kinds
 def plot_scatter(df, xp, yp, types, limits=False, max_magerr=None):
     x = _finite(df, xp["col"]); y = _finite(df, yp["col"])
@@ -266,6 +430,7 @@ def plot_scatter(df, xp, yp, types, limits=False, max_magerr=None):
         ax.text(0.99, MAG_REF_LINE, f" {MAG_REF_LINE}", va="bottom", ha="right",
                 fontsize=9, color="k", transform=ax.get_yaxis_transform())
     # ax.set_title(f"{yp['label']}  vs  {xp['label']}")
+    _ext_points(ax, xp, yp)
     ax.legend(fontsize=11, title="type", loc="best"); ax.grid(alpha=0.2)
     out = os.path.join(OUTDIR, f"scatter_{yp['col']}_vs_{xp['col']}.png")
     fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
@@ -324,6 +489,7 @@ def plot_scatter3(df, xp, yp, cp, types, cmap_name="viridis",
     # ax.axhline(0, color="grey", ls=":", lw=1.0, alpha=0.6)
     # ax.set_title(f"{yp['label']}  vs  {xp['label']}\ncoloured by {cp['label']}",
     #              fontsize=13)
+    handles += _ext_points(ax, xp, yp)
     ax.legend(handles=handles, fontsize=8, title="type", loc="best"); ax.grid(alpha=0.2)
     out = os.path.join(OUTDIR,
                        f"scatter3_{yp['col']}_vs_{xp['col']}_c_{cp['col']}.png")
@@ -355,6 +521,7 @@ def plot_hist(df, xp, types, bins=25, density=False):
     if xp["is_mag"]: ax.invert_xaxis()
     ax.set_xlabel(xp["label"]); ax.set_ylabel("density" if density else "number of events")
     ax.set_title(f"{xp['label']}  --  histogram")
+    _ext_vlines(ax, xp, df, types)
     ax.legend(fontsize=11, title="type"); ax.grid(alpha=0.2, axis="y")
     out = os.path.join(OUTDIR, f"hist_{xp['col']}.png")
     fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
@@ -382,6 +549,7 @@ def plot_cdf(df, xp, types):
         ax.invert_xaxis()
         ax.axvline(MAG_REF_LINE, color="k", ls="--", lw=1.2, alpha=0.7)
     # ax.set_title(f"{xp['label']}  --  CDF")
+    _ext_vlines(ax, xp, df, types)
     ax.legend(fontsize=11, title="type", loc="best"); ax.grid(alpha=0.2)
     out = os.path.join(OUTDIR, f"cdf_{xp['col']}.png")
     fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
@@ -570,6 +738,7 @@ def plot_colortrack(df, types, alpha=0.12, show_median=True, separate=False,
                     print(f"   {lab:8s} slope@peak={slope:+.3f}  "
                           f"reddest at {levels[ired]:+.1f}  turnaround={turn:+.3f}")
 
+        _ext_tracks(ax, df, levels, cols, normalise, iref)
         ax.axvline(levels[iref], color="k", ls=":", lw=1.0, alpha=0.6)
         if normalise:
             ax.axhline(0, color="k", ls=":", lw=0.8, alpha=0.4)
@@ -675,6 +844,7 @@ def plot_scatter_contour(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
     lv = ", ".join(f"{int(f*100)}%" for f in sorted(fracs))
     ax.set_title(f"{yp['label']}  vs  {xp['label']}\nKDE contours ({lv})",
                  fontsize=13)
+    _ext_points(ax, xp, yp)
     ax.legend(fontsize=10, title="type", loc="best"); ax.grid(alpha=0.2)
     out = os.path.join(OUTDIR, f"contour_{yp['col']}_vs_{xp['col']}.png")
     fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
@@ -776,6 +946,7 @@ def plot_scatter_html(df, xp, yp, types, limits=False, max_magerr=None):
                             line=dict(width=1.4, color=_color(t))),
                 customdata=_custom(s),
                 hovertemplate=HOVER_HEAD + "<br>lower limit: %{x:.1f}<extra></extra>"))
+    _ext_points_html(fig, xp, yp)
     _axes(fig, xp, yp)
     _write_html(fig, f"scatter_{yp['col']}_vs_{xp['col']}")
 
@@ -814,6 +985,7 @@ def plot_scatter3_html(df, xp, yp, cp, types, cmap_name="viridis",
                 f"<br>{_plain(xp['label'])}: " + "%{x:.3f}" +
                 f"<br>{_plain(yp['label'])}: " + "%{y:.3f}" +
                 f"<br>{_plain(cp['label'])}: " + "%{customdata[6]}<extra></extra>"))
+    _ext_points_html(fig, xp, yp)
     _axes(fig, xp, yp)
     _write_html(fig, f"scatter3_{yp['col']}_vs_{xp['col']}_c_{cp['col']}")
 
@@ -865,6 +1037,7 @@ def plot_contour_html(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
                             line=dict(width=0.4, color="black")),
                 customdata=_custom(s),
                 hovertemplate=HOVER_HEAD + "<br>%{x:.3f}, %{y:.3f}<extra></extra>"))
+    _ext_points_html(fig, xp, yp)
     _axes(fig, xp, yp)
     _write_html(fig, f"contour_{yp['col']}_vs_{xp['col']}")
 
@@ -915,6 +1088,7 @@ def plot_colortrack_html(df, types, alpha=0.2, axis="mag", normalise=None,
                 line=dict(color=_color(t), width=4),
                 hovertemplate=f"{_label(t)} median<br>stage %{{x:+.1f}}"
                               "<br>g-r %{y:.3f}<extra></extra>"))
+    _ext_tracks_html(fig, df, levels, cols, normalise, iref)
     fig.add_vline(x=levels[iref], line=dict(dash="dot", color="black", width=1))
     if normalise:
         fig.add_hline(y=0, line=dict(dash="dot", color="black", width=1))
@@ -923,6 +1097,58 @@ def plot_colortrack_html(df, types, alpha=0.2, axis="mag", normalise=None,
     ntag = f"_{normalise}norm" if normalise else ""
     tag = _label(types[0]).replace("/", "") if len(types) == 1 else "all"
     _write_html(fig, f"colortrack_{axis}_{tag}{ntag}")
+
+def plot_hist_html(df, xp, types, bins=25, density=False):
+    import plotly.graph_objects as go
+    x = _finite(df, xp["col"])
+    mask = (x.notna() & ~df[xp["lim"]].fillna(False)) if xp.get("lim") else x.notna()
+    sub = df[mask]
+    if sub.empty:
+        print(f"no finite {xp['col']}; skipping"); return
+    edges = np.histogram_bin_edges(_finite(sub, xp["col"]).dropna().values, bins=bins)
+    fig = go.Figure()
+    for t in TYPE_ORDER:
+        if t not in types: continue
+        d = _finite(sub[sub["type"] == t], xp["col"]).dropna().values
+        if d.size == 0: continue
+        fig.add_trace(go.Histogram(
+            x=d, name=f"{_label(t)} (n={d.size})",
+            xbins=dict(start=edges[0], end=edges[-1], size=edges[1] - edges[0]),
+            histnorm="probability density" if density else "",
+            marker=dict(color=_rgba(_color(t), 0.40), line=dict(color=_color(t), width=1.5))))
+    _ext_vlines_html(fig, xp, df, types)
+    fig.update_layout(barmode="overlay", template="simple_white", legend_title="type",
+                      xaxis_title=_plain(xp["label"]),
+                      yaxis_title="density" if density else "number of events",
+                      width=950, height=600)
+    if xp["is_mag"]:
+        fig.update_xaxes(autorange="reversed")
+    _write_html(fig, f"hist_{xp['col']}")
+
+
+def plot_cdf_html(df, xp, types):
+    import plotly.graph_objects as go
+    x = _finite(df, xp["col"])
+    mask = (x.notna() & ~df[xp["lim"]].fillna(False)) if xp.get("lim") else x.notna()
+    sub = df[mask]
+    fig = go.Figure()
+    for t in TYPE_ORDER:
+        if t not in types: continue
+        v = np.sort(_finite(sub[sub["type"] == t], xp["col"]).dropna().values)
+        if v.size < 2: continue
+        fig.add_trace(go.Scatter(
+            x=np.concatenate([[v[0]], v]),
+            y=np.concatenate([[0.0], np.arange(1, v.size + 1) / v.size]),
+            mode="lines", line=dict(color=_color(t), width=2.5, shape="hv"),
+            name=f"{_label(t)} (n={v.size})"))
+    _ext_vlines_html(fig, xp, df, types)
+    fig.update_layout(template="simple_white", legend_title="type",
+                      xaxis_title=_plain(xp["label"]), yaxis_title="cumulative fraction",
+                      yaxis_range=[0, 1.02], width=850, height=650)
+    if xp["is_mag"]:
+        fig.update_xaxes(autorange="reversed")
+    _write_html(fig, f"cdf_{xp['col']}")
+
 
 def morph_stats(df, types, plot=True):
     """Cross-tabulate primary shape and features against SN type."""
@@ -985,6 +1211,7 @@ def morph_stats(df, types, plot=True):
         print(f"wrote {out}")
 # ------------------------------------------------------------------ cli
 def main():
+    global COMPARE, OUTDIR
     ap = argparse.ArgumentParser(
         description="General SE-SNe population plotter (scatter/hist/cdf/colorevol).")
     ap.add_argument("--kind", choices=["scatter", "scatter3", "contour", "hist",
@@ -1021,6 +1248,9 @@ def main():
                          "also reads fit/exclude_events.txt if present")
     ap.add_argument("--no-morph-cut", action="store_true",
                     help="colortrack: skip the below-1.5-mag / colorodd cut")
+    ap.add_argument("--compare", nargs="+", default=None, metavar="NAME",
+                    help="overlay event(s) from other surveys, measured by external.py; "
+                         "plots go to population_plots/compare_<NAME>/")
     ap.add_argument("--html", action="store_true",
                     help="interactive Plotly version (scatter/scatter3/contour/colortrack)")
     a = ap.parse_args()
@@ -1038,6 +1268,11 @@ def main():
     df = _load()
     df = _apply_exclusions(df, extra=a.exclude)
     types = _types_arg(a.type)
+    if a.compare:
+        COMPARE = _load_compare(a.compare)
+        OUTDIR = os.path.join(OUTDIR, "compare_" + "_".join(a.compare))
+        os.makedirs(OUTDIR, exist_ok=True)
+        print(f"comparing {', '.join(a.compare)} with the population -> {OUTDIR}")
     
     if a.kind == "morphstats":
         morph_stats(df, types)
@@ -1084,9 +1319,9 @@ def main():
             show_points=not a.no_points, max_magerr=a.max_magerr)
         
     elif a.kind == "hist":
-        plot_hist(df, xp, types, bins=a.bins, density=a.density)
+        (plot_hist_html if a.html else plot_hist)(df, xp, types, bins=a.bins, density=a.density)
     elif a.kind == "cdf":
-        plot_cdf(df, xp, types)
+        (plot_cdf_html if a.html else plot_cdf)(df, xp, types)
 
 
 if __name__ == "__main__":

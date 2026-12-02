@@ -1,0 +1,39 @@
+{
+  "name": "ZTF21acdupol",
+  "kernel": "matern32",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 47.340923570890176,
+  "t_sd": 115.73744143615352,
+  "w_mean": 0.6573913405629551,
+  "w_sd": 0.11077773448424008,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 7,
+  "lnL": 81.9384421919932,
+  "n": 24,
+  "AIC": -149.8768843839864,
+  "BIC": -141.6305075715508,
+  "params": {
+    ".mean_function.c": [
+      0.030221153535945545,
+      0.037123616322467454,
+      0.05159944754108641
+    ],
+    ".kernel.kernels[0].variance": 0.019193039334292818,
+    ".kernel.kernels[0].lengthscales": 0.04039118167164776,
+    ".kernel.kernels[1].variance": 0.019193039334690673,
+    ".kernel.kernels[1].lengthscales": 1.3540627157467273,
+    ".likelihood.variance": 3.2371078244696445e-06
+  }
+}

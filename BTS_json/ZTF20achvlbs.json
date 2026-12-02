@@ -4179,15 +4179,15 @@
       "dec": 62.5666776,
       "filter": "ztfr",
       "mjd": 59159.47430559993,
-      "snr": 5.457578705018907,
+      "snr": 5.457578705018908,
       "instrument_id": 1,
       "instrument_name": "ZTF",
       "ra_unc": null,
       "dec_unc": null,
       "origin": "",
-      "id": 1958021,
+      "id": 1991507,
       "altdata": null,
-      "created_at": "2020-11-06T11:46:35.878081",
+      "created_at": "2020-11-10T12:39:32.733587",
       "groups": [
         {
           "id": 1,
@@ -4218,12 +4218,18 @@
           "name": "Fast Transients Caltech",
           "nickname": "fast",
           "single_user_group": false
+        },
+        {
+          "id": 61,
+          "name": "Dima's Lab",
+          "nickname": "dlab",
+          "single_user_group": false
         }
       ],
-      "mag": 19.84564208984375,
+      "mag": 19.845600128173828,
       "magerr": 0.19894100725650787,
       "magsys": "ab",
-      "limiting_mag": 20.119340896606445
+      "limiting_mag": 20.119300842285156
     },
     {
       "obj_id": "ZTF20achvlbs",
@@ -14746,5 +14752,5 @@
       "limiting_mag": 19.14
     }
   ],
-  "version": "1.4.0+fritz.143bd07"
+  "version": "1.4.0+fritz.2ad80e1"
 }

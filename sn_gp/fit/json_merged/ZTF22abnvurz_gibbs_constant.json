@@ -1,0 +1,42 @@
+{
+  "name": "ZTF22abnvurz",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 400.0,
+  "right": 180.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 3.6724944617664,
+  "t_sd": 73.64617069002307,
+  "w_mean": 0.6227317441549751,
+  "w_sd": 0.09640251433934847,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 9,
+  "lnL": 105.29380034787005,
+  "n": 418,
+  "AIC": -192.5876006957401,
+  "BIC": -156.2682678030173,
+  "params": {
+    ".mean_function.c": [
+      0.871988980804189,
+      1.855946328947064,
+      2.0718956154465085
+    ],
+    ".kernel.kernels[0].base.variance": 1.038512113469192,
+    ".kernel.kernels[0].base.l_min": 0.022895112607501565,
+    ".kernel.kernels[0].base.l_relax": 15.7754236505428,
+    ".kernel.kernels[0].base.width": 9.321400636742231,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 1.0385121135572724,
+    ".kernel.kernels[1].lengthscales": 1.5559760139863354,
+    ".likelihood.variance": 0.011445034332072189
+  }
+}

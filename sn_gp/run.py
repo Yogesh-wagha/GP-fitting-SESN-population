@@ -1,7 +1,7 @@
 """
 run.py  --  fit ONE object with ONE (kernel, mean) pair and plot it.
 
-    python3 run.py --name ZTF18aaxiuyp --kernel matern32 --mean_func villar --bands gri
+    python3 run.py --name ZTF25aboftol --kernel matern32 --mean_func constant --bands gri
 
 Group 1 (vary kernel, mean=constant): loop kernels yourself:
     for K in se matern32 matern52 rq rq_se changepoint; do
@@ -14,6 +14,7 @@ Group 2 (vary mean, kernel=matern52):
 import argparse
 import warnings
 import numpy as np
+import pandas as pd
 import tensorflow as tf
 import gpflow
 
@@ -23,6 +24,7 @@ import means
 import json
 import metrics as metrics_mod
 import plotting
+from reconstruct import merge_surveys
 import os
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"   # hide TF info/warning/error spam
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"   # don't even probe for a GPU
@@ -38,9 +40,63 @@ def _band_letter(b):
     return n[:1].lower() if n else ""
 MIN_BAND_POINTS = 5      # bands with fewer surviving points are dropped from the fit
 
+# ---------------------------------------------------------------------------
+# FIT WINDOW: every fit uses only a phase window around the reference peak
+# (phase 0 from config.load_object), never the entire light curve.
+# For each side, the first one available is used:
+#   1. --left / --right on the command line (batch_fit.py passes the manual cuts this way)
+#   2. lower_cut / upper_cut from manual_cuts.csv
+#   3. the default window for the event's type (below)
+# ---------------------------------------------------------------------------
+CUTS_CSV = os.path.expanduser("~/GP_SN/review_site/manual_cuts.csv")   # same files batch_fit.py reads
+BTS_CSV  = os.path.expanduser("~/GP_SN/BTS_SESN.csv")
+DEFAULT_WINDOW = {"SLSN-I": (200.0, 600.0)}    # (days before peak, days after peak)
+DEFAULT_WINDOW_OTHER = (100.0, 500.0)            # all other types
+
+
+def _num(x):
+    try:
+        v = float(x)
+        return v if np.isfinite(v) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def resolve_window(name, left=None, right=None):
+    """Return (left, right, source_left, source_right) for this event."""
+    man_l = man_r = None
+    if os.path.exists(CUTS_CSV):
+        c = pd.read_csv(CUTS_CSV, dtype=str).fillna("")
+        row = c[c["ZTFID"] == name]
+        if not row.empty:
+            man_l = _num(row.iloc[0].get("lower_cut"))
+            man_r = _num(row.iloc[0].get("upper_cut"))
+    sn_type = ""
+    if os.path.exists(BTS_CSV):
+        b = pd.read_csv(BTS_CSV)
+        col = "ZTFID" if "ZTFID" in b.columns else b.columns[0]
+        hit = b[b[col].astype(str) == name]
+        if not hit.empty:
+            sn_type = str(hit.iloc[0].get("type", ""))
+    dl, dr = DEFAULT_WINDOW.get(sn_type, DEFAULT_WINDOW_OTHER)
+
+    def pick(cli, man, default):
+        if cli is not None:
+            return cli, "command line"
+        if man is not None:
+            return man, "manual cut"
+        return default, f"default for {sn_type or 'unknown type'}"
+
+    left, src_l = pick(left, man_l, dl)
+    right, src_r = pick(right, man_r, dr)
+    return left, right, src_l, src_r
+
+
 def fit_object(name, kernel_name, mean_name, bands_mode="gri", left=None, right=None,
-               gap_l=None, gap_r=None, cp_days=None):
+               gap_l=None, gap_r=None, cp_days=None, merge=False):
     obj = config.load_object(name)
+    if merge:
+        obj = merge_surveys(obj)
     t = obj["t"]
     mask = np.ones(len(t), dtype=bool)
     if left  is not None: mask &= (t >= -left)
@@ -149,7 +205,7 @@ def fit_object(name, kernel_name, mean_name, bands_mode="gri", left=None, right=
     os.makedirs(config.JSON_DIR, exist_ok=True)
     record = dict(
         name=name, kernel=kernel_name, mean=mean_name,
-        bands_mode=bands_mode,
+        bands_mode=bands_mode, merge_surveys=bool(merge),
         left=left, right=right, gap_l=gap_l, gap_r=gap_r,
         cp_days=list(cp_days) if cp_days else None,
         t_mean=float(tstd.mu), t_sd=float(tstd.sd),
@@ -208,18 +264,36 @@ def main():
                     help="left edge (phase, days) of an interior region to EXCLUDE from the fit")
     ap.add_argument("--gap_r", type=float, default=None,
                     help="right edge (phase, days) of the excluded region")  
+    ap.add_argument("--merge-surveys", action="store_true",
+        help="treat sdssg/sdssr/sdssi as the same filters as ztfg/ztfr/ztfi "
+             "(default: separate). Output goes to json_merged/ and fig_merged/")
     ap.add_argument("--cp_loc", default=None,
         help="changepoint location(s) in PHASE DAYS, comma-separated "
              "(e.g. '3' or '-1,6'). Overrides kernel default; also re-anchors Gibbs.")
     
     args = ap.parse_args()
+    # merged fits live in *_merged folders, and anything written to a *_merged
+    # folder must be a merged fit: config pointing there switches merging on
+    merge = args.merge_surveys or config.JSON_DIR.rstrip("/").endswith("_merged")
+    if merge:
+        if not config.JSON_DIR.rstrip("/").endswith("_merged"):
+            config.JSON_DIR += "_merged"
+        if not config.FIG_DIR.rstrip("/").endswith("_merged"):
+            config.FIG_DIR += "_merged"
+    print(f"  output: {config.JSON_DIR}  (merge_surveys={merge})")
     cp_days = None
     if args.cp_loc:
         parts = [float(x) for x in args.cp_loc.split(",")]
         cp_days = (parts[0], parts[1] if len(parts) > 1 else None)
+    left, right, src_l, src_r = resolve_window(args.name, args.left, args.right)
+    print(f"  fit window: phase {-left:+.1f} to {right:+.1f} d   "
+          f"(left: {src_l}, right: {src_r})")
+    if not (-left < 0 < right):
+        print("  WARNING: this window does not contain the peak (phase 0) -- check the cut values")
     fit_object(args.name, args.kernel, args.mean_func, bands_mode=args.bands,
-            left=args.left, right=args.right,
-            gap_l=args.gap_l, gap_r=args.gap_r, cp_days=cp_days)
+            left=left, right=right,
+            gap_l=args.gap_l, gap_r=args.gap_r, cp_days=cp_days,
+            merge=merge)
 
 
 if __name__ == "__main__":

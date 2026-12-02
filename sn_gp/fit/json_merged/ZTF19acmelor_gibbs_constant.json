@@ -1,0 +1,40 @@
+{
+  "name": "ZTF19acmelor",
+  "kernel": "gibbs",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 50.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 13.67157652518524,
+  "t_sd": 24.106767942121134,
+  "w_mean": 0.5503033838026773,
+  "w_sd": 0.07956877316533906,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr"
+  ],
+  "k": 8,
+  "lnL": 71.96905199058965,
+  "n": 28,
+  "AIC": -127.9381039811793,
+  "BIC": -117.28046789977766,
+  "params": {
+    ".mean_function.c": [
+      0.051940591955779866,
+      0.10530778253712346
+    ],
+    ".kernel.kernels[0].base.variance": 0.0537067499295129,
+    ".kernel.kernels[0].base.l_min": 0.3021848407912135,
+    ".kernel.kernels[0].base.l_relax": 14.835084793985612,
+    ".kernel.kernels[0].base.width": 12.495384817567514,
+    ".kernel.kernels[0].base.t_peak": 0.0,
+    ".kernel.kernels[1].variance": 0.053706749929962515,
+    ".kernel.kernels[1].lengthscales": 1.8851616536591451,
+    ".likelihood.variance": 3.856058995590284e-05
+  }
+}

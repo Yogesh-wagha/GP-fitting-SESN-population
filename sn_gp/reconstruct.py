@@ -68,9 +68,26 @@ class Fit:
                 sub["fluxerr"].to_numpy())
 
 
+SURVEY_MERGE = {"sdssg": "ztfg", "sdssr": "ztfr", "sdssi": "ztfi"}
+
+
+def merge_surveys(obj):
+    """Treat SDSS g/r/i as the same filters as ZTF g/r/i: relabel the SDSS points
+       and give them the ZTF wavelength, so each pair becomes ONE band in the fit."""
+    df = obj["df"]
+    df["filter"] = df["filter"].replace(SURVEY_MERGE)
+    df["wave_um"] = df["filter"].map(config.WAVE_EFF_UM)
+    obj["w"] = df["wave_um"].to_numpy()
+    obj["bands"] = sorted(df["filter"].unique(), key=lambda f: config.WAVE_EFF_UM[f])
+    obj["n_bands"] = len(obj["bands"])
+    return obj
+
+
 def _rebuild_obj(rec):
     """Reload the object and re-apply the SAME cuts run.py used, so X/Y match."""
     obj = config.load_object(rec["name"])
+    if rec.get("merge_surveys"):                     # rebuild a merged fit the same way
+        obj = merge_surveys(obj)
     t = obj["t"]
     mask = np.ones(len(t), dtype=bool)                      # create mask FIRST
 

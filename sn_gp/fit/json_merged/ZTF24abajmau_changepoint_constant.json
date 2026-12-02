@@ -1,0 +1,47 @@
+{
+  "name": "ZTF24abajmau",
+  "kernel": "changepoint",
+  "mean": "constant",
+  "bands_mode": "gri",
+  "merge_surveys": true,
+  "left": 100.0,
+  "right": 500.0,
+  "gap_l": null,
+  "gap_r": null,
+  "cp_days": null,
+  "t_mean": 14.521997114056727,
+  "t_sd": 28.22623904846039,
+  "w_mean": 0.6421688668422696,
+  "w_sd": 0.10806409786884978,
+  "free_lambda": false,
+  "bands": [
+    "ztfg",
+    "ztfr",
+    "ztfi"
+  ],
+  "k": 13,
+  "lnL": 677.9705928867921,
+  "n": 169,
+  "AIC": -1329.9411857735843,
+  "BIC": -1289.2525024795843,
+  "params": {
+    ".mean_function.c": [
+      0.01171027175223228,
+      0.026076144796255002,
+      0.029426921855520583
+    ],
+    ".kernel.kernels[0].base.kernels[0].variance": 29.984385554151135,
+    ".kernel.kernels[0].base.kernels[0].lengthscales": 0.9316461699232649,
+    ".kernel.kernels[0].base.kernels[1].variance": 6.140475322675804,
+    ".kernel.kernels[0].base.kernels[1].lengthscales": 4.206688832465339e-09,
+    ".kernel.kernels[0].base.kernels[2].variance": 1.1447504593896809e-23,
+    ".kernel.kernels[0].base.locations": [
+      -0.16282677500549295,
+      -0.16111541489743364
+    ],
+    ".kernel.kernels[0].base.steepness": 0.5188632928566159,
+    ".kernel.kernels[1].variance": 6.654240276232473e-05,
+    ".kernel.kernels[1].lengthscales": 1.3880650739531,
+    ".likelihood.variance": 1.969066711023511e-06
+  }
+}
