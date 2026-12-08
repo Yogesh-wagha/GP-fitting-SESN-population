@@ -63,6 +63,23 @@ for _b in "gri":
         FILTER_ALIAS[_a] = f"ztf{_b}"
 
 
+def canonical_type(t):
+    """Spell --type as the population does ('Ibn', 'sn ibn' -> 'SN Ibn'), so the
+       event is matched to its class in the comparison plots."""
+    t = " ".join(str(t).split())
+    pop = os.path.join(config.FIT_ROOT, "population_measurements.csv")
+    if not t or not os.path.exists(pop):
+        return t
+    known = pd.read_csv(pop, usecols=["type"])["type"].dropna().astype(str).unique()
+    for k in known:
+        kl = k.lower()
+        if t.lower() in (kl, kl[3:] if kl.startswith("sn ") else kl):
+            return k
+    print(f"WARNING: type '{t}' is not in the population ({', '.join(sorted(known))});"
+          " it is fitted and plotted, but has no class to be compared within")
+    return t
+
+
 # ---------------------------------------------------------------- 1. photometry
 def _find(df, names, what, required=True):
     low = {str(c).strip().lower(): c for c in df.columns}
@@ -168,8 +185,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--name", required=True, help="event name, e.g. SN2024agi")
     ap.add_argument("--csv", help="photometry CSV from the other survey")
-    ap.add_argument("--type", default="", help='e.g. "SN Ic" (sets the default window and '
-                                               'its class in the comparison plots)')
+    ap.add_argument("--type", default="", help='e.g. "SN Ic", "Ibn", "Icn" (sets the default '
+                                               'window and its class in the comparison plots)')
     ap.add_argument("--z", type=float, default=None, help="redshift (needed for luminosities)")
     ap.add_argument("--av", type=float, default=None, help="Milky Way A_V (optional)")
     ap.add_argument("--left", type=float, default=None, help="days before peak to keep")
@@ -184,6 +201,10 @@ def main():
     name = re.sub(r"[^A-Za-z0-9_.-]", "", a.name)
     if name != a.name:
         print(f"using name '{name}' (spaces / symbols removed)")
+
+    a.type = canonical_type(a.type)
+    if a.type:
+        print(f"type: {a.type}")
 
     # every fit / reconstruction of this event reads and writes the external folders
     config.CSV_DIR = config.EXT_CSV_DIR

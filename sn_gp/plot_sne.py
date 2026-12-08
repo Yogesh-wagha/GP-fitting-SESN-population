@@ -1,57 +1,44 @@
 """
 plot_sne.py  --  one general plotting tool for the SE-SNe population.
-Reads fit/population_measurements.csv. Handles four plot KINDS on any
-PARAMETER(s), for any SN type(s).
+Reads fit/population_measurements.csv (and fit/morphology_review.csv if present).
 
-GRAMMAR
-    --kind {scatter,hist,cdf,colorevol}
-    --x PARAM              (all kinds; the quantity to plot)
-    --y PARAM              (scatter only; the second quantity)
-    --type T [T ...]       (one or more types, or "all"; default all)
-    --limits               (scatter/cdf: overlay constraining lower limits, where defined)
-    --bins N               (hist: bin count, default 25)
-    --density              (hist: normalise to density)
-    --cmap NAME            (colorevol: phase colormap, default viridis)
-    --max-magerr X         (scatter: drop points with magnitude error > X)
+KINDS    scatter, scatter3, contour, hist, cdf, colortrack, colorevol, magevol, morphstats
+CLASSES  --type all       the default classes: Ic, Ib, Ic-BL, SLSN-I, Ibn, Icn (default)
+         --type every     every class in the file (also Ib/c, Ic-BL?, Ib-pec, Ic-SL, ...)
+         --type Ibn Icn   any classes by name; short names work ("Ibn" = "SN Ibn")
+         python plot_sne.py --list       parameters, and the classes in the file
 
 EXAMPLES
-    # duration-luminosity scatter (your headline plot)
+    # duration-luminosity scatter (headline plot)
     python plot_sne.py --kind scatter --x fwhm_r --y M_rest_g --limits
-
-    # rise vs total duration
-    python plot_sne.py --kind scatter --x rise_r --y fwhm_r
-
-    # colour vs luminosity, only Ib and Ic
-    python plot_sne.py --kind scatter --x color_10d --y M_rest_g --type "SN Ib" "SN Ic"
-
-    # any CDF
-    python plot_sne.py --kind cdf --x fwhm_r
-    python plot_sne.py --kind cdf --x M_rest_g
-    python plot_sne.py --kind cdf --x color_10d
-
-    # any histogram
-    python plot_sne.py --kind hist --x dt_peak_g_minus_r
+    python plot_sne.py --kind scatter --x fwhm_r --y M_rest_g --type Ibn Icn Ib
     python plot_sne.py --kind hist --x color_at_rpeak --type "SN Ib" "SN Ic"
+    python plot_sne.py --kind cdf --x fwhm_r --type every
 
-    # colour-evolution CDF (phase scan), per class
-    python plot_sne.py --kind colorevol --type "SN Ic"
-    python plot_sne.py --kind colorevol                     # all classes, one fig each
+    # colour evolution: CDF of g-r at each phase (colorevol) or r-band stage (magevol)
+    python plot_sne.py --kind colorevol                        # all classes, one panel each
+    python plot_sne.py --kind colorevol --separate             # one figure per class
+    python plot_sne.py --kind colorevol --type Ibn Icn         # chosen classes
+    python plot_sne.py --kind magevol --normalise event class  # event- and class-normalised
+    python plot_sne.py --kind colorevol --normalise none event class --separate
 
-    # list available parameters
-    python plot_sne.py --list
+    # colour tracks: one line per event + the class median
+    python plot_sne.py --kind colortrack                       # all classes, one plot
+    python plot_sne.py --kind colortrack --separate            # one figure per class
+    python plot_sne.py --kind colortrack --type Ibn --normalise event class
+    python plot_sne.py --kind colortrack --axis days           # phase, -10 to +10 d
+    python plot_sne.py --kind colortrack --html --separate --normalise class
 
-    python plot_sne.py --kind colortrack                          # all classes, one plot
-    python plot_sne.py --kind colortrack --type "SN Ib"           # one class
-    python plot_sne.py --kind colortrack --separate               # one figure per class
-    python plot_sne.py --kind colortrack --alpha 0.05             # fainter tracks 
-
-    python plot_sne.py --kind colortrack                        # mag stages (default)
-    python plot_sne.py --kind colortrack --axis days            # phase, -10 to +10 d
-    python plot_sne.py --kind colortrack --axis days --separate
-    python plot_sne.py --kind colortrack --axis days --type "SN Ib" "SN Ic"
+NORMALISING (colortrack / colorevol / magevol)
+    --normalise event   subtract each event's own g-r at --ref-stage (default 0 = peak)
+    --normalise class   subtract each class's median g-r at --ref-stage
+    --normalise none    raw colours; give several values to get several plots in one run
+Removing the offset leaves the SHAPE of the colour evolution, which a constant
+host-extinction offset cannot change.
 """
 
 import os
+import zlib
 import argparse
 import numpy as np
 import pandas as pd
@@ -83,20 +70,62 @@ TYPE_STYLE = {
     "SN Ib":     dict(marker="^", color="#000000", label="Ib"),
     # "SN Ib/c":   dict(marker="D", color="#E100FF", label="Ib/c"),
     "SLSN-I":    dict(marker="*", color="#00C853", label="SLSN-I"),
+    "SN Ibn":    dict(marker="D", color="#FF8F00", label="Ibn"),
+    "SN Icn":    dict(marker="v", color="#D500F9", label="Icn"),
 }
 LINESTYLE = {
     "SN Ic": "-", "SN Ib": "--", 
     # "SN Ib/c": ":",
     "SN Ic-BL": "-", "SLSN-I": "-",
+    "SN Ibn": "-.", "SN Icn": ":",
 }
 TYPE_ORDER = ["SN Ic", "SN Ib", 
             #   "SN Ib/c", 
-              "SN Ic-BL", "SLSN-I"]
+              "SN Ic-BL", "SLSN-I", "SN Ibn", "SN Icn"]
 
 
-def _style(t): return TYPE_STYLE.get(str(t), dict(marker="x", color="grey", label=str(t)))
+# classes outside the default set: plotted only when named with --type (or --type every)
+EXTRA_STYLE = {
+    "SN Ib/c":   dict(marker="P", color="#00897B", label="Ib/c"),
+    "SN Ic-BL?": dict(marker="s", color="#FF8A80", label="Ic-BL?"),
+    "SN Ib-pec": dict(marker="h", color="#6D4C41", label="Ib-pec"),
+    "SN Ic-SL":  dict(marker="p", color="#00B8D4", label="Ic-SL"),
+}
+_FALLBACK = [("X", "#795548"), ("<", "#607D8B"), (">", "#9E9D24"), ("d", "#C2185B"),
+             ("8", "#5E35B1"), ("h", "#F4511E"), ("P", "#1E88E5"), ("p", "#43A047")]
+
+
+def _style(t):
+    t = str(t)
+    if t in TYPE_STYLE:
+        return TYPE_STYLE[t]
+    if t in EXTRA_STYLE:
+        return EXTRA_STYLE[t]
+    mk, col = _FALLBACK[zlib.crc32(t.encode()) % len(_FALLBACK)]   # stable for a class name
+    return dict(marker=mk, color=col, label=t[3:] if t.startswith("SN ") else t)
 def _color(t): return _style(t)["color"]
 def _label(t): return _style(t)["label"]
+def _tag(t):
+    """Class label safe for file names ('Ib/c' -> 'Ibc', 'Ic-BL?' -> 'Ic-BLq')."""
+    return _label(t).replace("/", "").replace("?", "q").replace(" ", "")
+
+
+def _ordered(types):
+    """The requested classes: default order first, then any others as given."""
+    return [t for t in TYPE_ORDER if t in types] + [t for t in types if t not in TYPE_ORDER]
+
+
+PRESENT = []          # classes in the file (set by _types_arg) -> 'every' tag
+
+
+def _group_tag(types):
+    """File-name tag for a set of classes plotted together."""
+    if set(types) == set(TYPE_ORDER):
+        return "all"
+    if PRESENT and set(types) == set(PRESENT):
+        return "every"
+    tag = "-".join(_tag(t) for t in _ordered(types))
+    return tag if len(tag) <= 40 else f"{len(types)}classes"
 
 CONSTRAINING_DAYS = 16.0
 FAST_RISE_DAYS = 8.0
@@ -143,9 +172,9 @@ PARAMS = {
     "dm15_g":        _P("dm15_g", "Δm15 g [mag]"),
     "fwhm_ratio_gr": _P("fwhm_ratio_gr", "FWHM ratio g/r"),
     "color_rate":    _P("color_rate", "d(g-r)/dt [mag/d, 0..+10d]"),
-    "dcolor_pre":      _P("dcolor_pre",      r"$\Delta(g-r)$ peak $-$ ($-10$d) [mag]"),
-    "dcolor_post":     _P("dcolor_post",     r"$\Delta(g-r)$ (+10$d) $-$ peak [mag]"),
-    "dcolor_full":     _P("dcolor_full",     r"$\Delta(g-r)$ (+10$d) $-$ ($-10$d) [mag]"),
+    "dcolor_pre":      _P("dcolor_pre",      r"Δ(g-r) pre-peak  (-10d) [mag]"),
+    "dcolor_post":     _P("dcolor_post",     r"Δ(g-r) (+10d)  post-peak [mag]"),
+    "dcolor_full":     _P("dcolor_full",     r"Δ(g-r) (+10d) - (-10d) [mag]"),
     "dcolor_pre_abs":  _P("dcolor_pre_abs",  r"$|\Delta(g-r)|$ pre-peak [mag]"),
     "dcolor_post_abs": _P("dcolor_post_abs", r"$|\Delta(g-r)|$ post-peak [mag]"),
     "dcolor_full_abs": _P("dcolor_full_abs", r"$|\Delta(g-r)|$ ±10$d [mag]"),
@@ -176,10 +205,28 @@ def _load():
         print(f"   note: no {MORPH}; morphology cuts unavailable")
     return df
 
-def _types_arg(types):
+def _types_arg(types, df=None):
+    """--type -> class names. 'all' = the default classes (TYPE_ORDER), 'every' =
+       every class in the file; short names work ('Ibn' -> 'SN Ibn')."""
+    present = sorted(df["type"].dropna().astype(str).unique()) if df is not None else []
+    PRESENT[:] = present
     if not types or (len(types) == 1 and types[0].lower() == "all"):
-        return TYPE_ORDER
-    return types
+        return list(TYPE_ORDER)
+    if len(types) == 1 and types[0].lower() == "every":
+        return _ordered(present)
+    out = []
+    for t in types:
+        t = " ".join(str(t).split())
+        hit = next((k for k in list(TYPE_ORDER) + present
+                    if t.lower() in (k.lower(),
+                                     k.lower()[3:] if k.lower().startswith("sn ") else k.lower())),
+                   None)
+        if hit is None:
+            print(f"   warning: no events of type '{t}' (classes in the file: {', '.join(present)})")
+            hit = t
+        if hit not in out:
+            out.append(hit)
+    return out
 
 def _finite(df, col):
     return pd.to_numeric(df[col], errors="coerce")
@@ -284,7 +331,7 @@ def _ext_percentiles(df, xp, types, name, v, lim):
     note = "  (magnitudes: below = brighter)" if xp["is_mag"] else ""
     print(f"   {name}: {xp['col']} = {v:.4g}{' (lower limit)' if lim else ''}"
           f" -- share of each class below this value{note}:")
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types:
             continue
         d = vals[df.loc[vals.index, "type"] == t].dropna()
@@ -461,7 +508,7 @@ def plot_scatter3(df, xp, yp, cp, types, cmap_name="viridis",
 
     fig, ax = plt.subplots(figsize=(8, 6))
     handles = []
-    for t in TYPE_ORDER:                       # one scatter call per type -> shape legend
+    for t in _ordered(types):                       # one scatter call per type -> shape legend
         if t not in types:
             continue
         s = sub[sub["type"] == t]
@@ -511,13 +558,13 @@ def plot_hist(df, xp, types, bins=25, density=False):
 
     fig, ax = plt.subplots(figsize=(7.5, 5))
     seen = set()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         d = _finite(sub[sub["type"] == t], xp["col"]).dropna().values
         if d.size == 0: continue
         lab = _label(t); lbl = lab if lab not in seen else None; seen.add(lab)
         ax.hist(d, bins=edges, histtype="step", color=_color(t),
-                linestyle=LINESTYLE[t], linewidth=2.2, density=density, label=lbl)
+                linestyle=LINESTYLE.get(t, "-"), linewidth=2.2, density=density, label=lbl)
     if xp["is_mag"]: ax.invert_xaxis()
     ax.set_xlabel(xp["label"]); ax.set_ylabel("density" if density else "number of events")
     ax.set_title(f"{xp['label']}  --  histogram")
@@ -536,7 +583,7 @@ def plot_cdf(df, xp, types):
     if sub.empty:
         print(f"no finite {xp['col']}; skipping"); return
     fig, ax = plt.subplots(figsize=(5, 6))
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         v = _finite(sub[sub["type"] == t], xp["col"]).dropna().values
         if v.size < 2: continue
@@ -556,84 +603,100 @@ def plot_cdf(df, xp, types):
     print(f"wrote {out}  ({len(sub)} events)")
 
 
-def _scan_xlim(df, cols, pad_frac=0.03):
-    """Global x-range across ALL types and ALL scan columns, so per-class
-       figures share one scale and are directly comparable."""
-    vals = pd.concat([_finite(df, c) for c in cols if c in df.columns]).dropna()
-    if vals.empty:
-        return None
-    lo, hi = float(vals.min()), float(vals.max())
-    pad = pad_frac * (hi - lo if hi > lo else 1.0)
-    return lo - pad, hi + pad
+# axis -> (column prefix, output name, colour-bar label, reference-stage wording)
+SCAN = {"days": ("color_p", "colorevol", "phase from r-peak [rest-frame d]", "phase {:+.1f} d"),
+        "mag":  ("color_m", "magevol", "r-band stage [mag from peak]", "stage {:+.1f} mag")}
 
-def plot_magevol(df, sn_type, cmap_name="viridis"):
-    """For ONE type, CDF of g-r at each r-band luminosity stage, coloured by stage."""
-    cols = [f"color_m{d:+.1f}" for d in COLOR_MAG_LEVELS]
-    xlim = _scan_xlim(df, cols)
-    missing = [c for c in cols if c not in df.columns]
-    if missing:
-        raise SystemExit(f"missing {missing[0]}; re-run measure_population.py "
-                         f"with COLOR_MAG_LEVELS")
-    sub = df[df["type"] == sn_type]
-    if sub.empty:
-        print(f"no events of type {sn_type}; skipping"); return
-    cmap = plt.get_cmap(cmap_name)
-    norm = mcolors.Normalize(vmin=COLOR_MAG_LEVELS.min(), vmax=COLOR_MAG_LEVELS.max())
-    fig, ax = plt.subplots(figsize=(7.5, 6))
-    n_drawn = 0
-    for d, col in zip(COLOR_MAG_LEVELS, cols):
-        v = _finite(sub, col).dropna().values
-        if v.size < 3: continue
-        x = np.sort(v); y = np.arange(1, x.size + 1) / x.size
-        ax.plot(np.concatenate([[x[0]], x]), np.concatenate([[0], y]),
-                drawstyle="steps-post", color=cmap(norm(d)), lw=2.0)
-        n_drawn += 1
-    if n_drawn == 0:
-        print(f"{sn_type}: no stage with >=3 events; skipping"); plt.close(fig); return
-    sm = cm.ScalarMappable(norm=norm, cmap=cmap); sm.set_array([])
-    fig.colorbar(sm, ax=ax)
-    lab = _label(sn_type)
-    ax.set_xlabel("colour  g - r  [mag]"); ax.set_ylabel("cumulative fraction")
-    ax.set_xlim(xlim)
-    ax.set_ylim(0, 1.02)
-    ax.set_title(f"Colour vs luminosity stage -- {lab} ({len(sub)} events)")
-    ax.grid(alpha=0.2)
-    out = os.path.join(OUTDIR, f"magevol_{lab.replace('/', '')}.png")
-    fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
-    print(f"wrote {out}  ({n_drawn} stages)")
 
-def plot_colorevol(df, sn_type, cmap_name="viridis"):
-    cols = [f"color_p{p:+.1f}" for p in COLOR_SCAN_PHASES]
-    xlim = _scan_xlim(df, cols)          # from ALL types, not just this one
-    missing = [c for c in cols if c not in df.columns]
-    if missing:
-        raise SystemExit(f"missing scan columns (e.g. {missing[0]}); re-run "
-                         f"measure_population.py with COLOR_SCAN_PHASES")
-    sub = df[df["type"] == sn_type]
-    if sub.empty:
-        print(f"no events of type {sn_type}; skipping"); return
+def _remove_offset(df, cols, levels, normalise, ref_stage):
+    """Colour columns as numbers, optionally with the vertical offset removed:
+       'event' -> each event minus its own colour at ref_stage
+       'class' -> each event minus its class's median colour at ref_stage"""
+    vals = df[cols].apply(pd.to_numeric, errors="coerce")
+    if not normalise:
+        return vals
+    ref = vals.iloc[:, int(np.argmin(np.abs(levels - ref_stage)))]
+    if normalise == "event":
+        return vals.sub(ref, axis=0)
+    return vals.sub(ref.groupby(df["type"]).transform("median"), axis=0)
+
+
+def plot_scan(df, types, axis="days", normalise=None, ref_stage=0.0, separate=False,
+              cmap_name="viridis"):
+    """Colour-evolution CDFs: the distribution of g-r at each phase (axis='days',
+       --kind colorevol) or r-band luminosity stage (axis='mag', --kind magevol);
+       one curve per stage, coloured by stage.
+         separate=False -> one figure, one panel per class
+         separate=True  -> one figure per class
+       All panels share one x-range (from every event in the file), so classes
+       and runs are directly comparable."""
+    prefix, name, cbar_label, ref_fmt = SCAN[axis]
+    levels, cols = _stage_cols(df, prefix)
+    vals = _remove_offset(df, cols, levels, normalise, ref_stage)
+    iref = int(np.argmin(np.abs(levels - ref_stage)))
+    classes = [t for t in _ordered(types) if (df["type"] == t).any()]
+    if not classes:
+        print("no events of the requested classes"); return
+
+    allv = vals.values[np.isfinite(vals.values)]
+    pad = 0.03 * (allv.max() - allv.min() if allv.size and allv.max() > allv.min() else 1.0)
+    xlim = (allv.min() - pad, allv.max() + pad) if allv.size else None
     cmap = plt.get_cmap(cmap_name)
-    norm = mcolors.Normalize(vmin=COLOR_SCAN_PHASES.min(), vmax=COLOR_SCAN_PHASES.max())
-    fig, ax = plt.subplots(figsize=(7.5, 6))
-    n_drawn = 0
-    for p, col in zip(COLOR_SCAN_PHASES, cols):
-        v = _finite(sub, col).dropna().values
-        if v.size < 3: continue
-        x = np.sort(v); y = np.arange(1, x.size + 1) / x.size
-        ax.plot(np.concatenate([[x[0]], x]), np.concatenate([[0], y]),
-                drawstyle="steps-post", color=cmap(norm(p)), lw=2.0)
-        n_drawn += 1
-    if n_drawn == 0:
-        print(f"{sn_type}: no epoch with >=3 events; skipping"); plt.close(fig); return
-    sm = cm.ScalarMappable(norm=norm, cmap=cmap); sm.set_array([])
-    fig.colorbar(sm, ax=ax)
-    lab = _label(sn_type)
-    ax.set_xlabel("colour  g - r  [mag]"); ax.set_ylabel("cumulative fraction")
-    ax.set_xlim(xlim); ax.set_ylim(0, 1.02); ax.set_title(f"Colour evolution CDF -- {lab} ({len(sub)} events)")
-    ax.grid(alpha=0.2)
-    out = os.path.join(OUTDIR, f"colorevol_{lab.replace('/', '')}.png")
-    fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
-    print(f"wrote {out}  ({n_drawn} epochs)")
+    norm = mcolors.Normalize(vmin=levels.min(), vmax=levels.max())
+    xlabel = "colour  g - r  [mag]" if not normalise else "$\\Delta$(g - r)  [mag]"
+    what = "phase" if axis == "days" else "luminosity stage"
+    norm_bit = (f"  [{normalise}-normalised at {ref_fmt.format(levels[iref])}]"
+                if normalise else "")
+    ntag = f"_{normalise}norm" if normalise else ""
+
+    def draw(ax, t):
+        vt = vals[df["type"] == t]
+        n_ev = int(vt.notna().any(axis=1).sum())
+        drawn = 0
+        for lev, c in zip(levels, cols):
+            v = vt[c].dropna().values
+            if v.size < 3:
+                continue
+            x = np.sort(v); y = np.arange(1, x.size + 1) / x.size
+            ax.plot(np.concatenate([[x[0]], x]), np.concatenate([[0], y]),
+                    drawstyle="steps-post", color=cmap(norm(lev)), lw=1.8)
+            drawn += 1
+        if not drawn:
+            ax.text(0.5, 0.5, "fewer than 3 events\nat every stage", ha="center",
+                    va="center", transform=ax.transAxes, fontsize=11, color="grey")
+        if normalise:
+            ax.axvline(0, color="k", ls=":", lw=0.9, alpha=0.6)
+        if xlim:
+            ax.set_xlim(xlim)
+        ax.set_ylim(0, 1.02); ax.grid(alpha=0.2)
+        ax.set_title(f"{_label(t)}  (n={n_ev})", fontsize=14)
+        return drawn
+
+    groups = [[t] for t in classes] if separate else [classes]
+    for grp in groups:
+        ncol = min(3, len(grp)); nrow = int(np.ceil(len(grp) / ncol))
+        fig, axes = plt.subplots(nrow, ncol, figsize=(5.4 * ncol + 1.4, 4.6 * nrow),
+                                 squeeze=False)
+        for ax, t in zip(axes.flat, grp):
+            draw(ax, t)
+        for ax in list(axes.flat)[len(grp):]:
+            ax.set_visible(False)
+        for ax in axes[:, 0]:
+            ax.set_ylabel("cumulative fraction")
+        for c in range(ncol):                          # x label on each column's lowest panel
+            col_axes = [ax for ax in axes[:, c] if ax.get_visible()]
+            if col_axes:
+                col_axes[-1].set_xlabel(xlabel)
+        fig.subplots_adjust(hspace=0.32, wspace=0.22)
+        sm = cm.ScalarMappable(norm=norm, cmap=cmap); sm.set_array([])
+        fig.colorbar(sm, ax=[ax for ax in axes.flat if ax.get_visible()]).set_label(cbar_label)
+        fig.suptitle(f"Colour evolution vs {what}{norm_bit}", fontsize=15,
+                     y=1.04 if nrow == 1 else 0.98)
+        tag = _tag(grp[0]) if separate else _group_tag(grp)
+        out = os.path.join(OUTDIR, f"{name}_{tag}{ntag}.png")
+        fig.savefig(out, dpi=300, bbox_inches="tight"); plt.close(fig)
+        print(f"wrote {out}")
+
 
 def _stage_cols(df, prefix):
     """Find color_m* (mag stages) or color_p* (phase) columns present in df."""
@@ -693,11 +756,11 @@ def plot_colortrack(df, types, alpha=0.12, show_median=True, separate=False,
     ylabel = ("colour  g - r  [mag]" if not normalise
               else f"$\\Delta$(g - r) relative to stage {levels[iref]:+.1f}  [mag]")
 
-    groups = [[t] for t in types] if separate else [list(types)]
+    groups = [[t] for t in _ordered(types)] if separate else [_ordered(types)]
     for grp in groups:
         fig, ax = plt.subplots(figsize=(8, 6))
         seen = set()
-        for t in TYPE_ORDER:
+        for t in _ordered(types):
             if t not in grp:
                 continue
             sub = df[df["type"] == t]
@@ -749,7 +812,7 @@ def plot_colortrack(df, types, alpha=0.12, show_median=True, separate=False,
         if show_median:
             ax.legend(fontsize=11, title="median track", loc="best")
         ax.grid(alpha=0.2)
-        tag = _label(grp[0]).replace("/", "") if separate else "all"
+        tag = _tag(grp[0]) if separate else _group_tag(grp)
         ntag = f"_{normalise}norm" if normalise else ""
         out = os.path.join(OUTDIR, f"colortrack_{axis}_{tag}{ntag}.png")
         fig.tight_layout(); fig.savefig(out, dpi=300); plt.close(fig)
@@ -814,7 +877,7 @@ def plot_scatter_contour(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
 
     fig, ax = plt.subplots(figsize=(8, 6.5))
     seen = set()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types:
             continue
         s = sub[sub["type"] == t]
@@ -853,8 +916,10 @@ def plot_scatter_contour(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
 # ================================================================== HTML
 import re
 
-PLOTLY_SYMBOL = {"o": "circle", "^": "triangle-up", "s": "square",
-                 "D": "diamond", "*": "star", "x": "x"}
+PLOTLY_SYMBOL = {"o": "circle", "^": "triangle-up", "s": "square", "D": "diamond",
+                 "*": "star", "x": "x", "v": "triangle-down", "P": "cross",
+                 "X": "x", "h": "hexagon", "p": "pentagon", "8": "octagon",
+                 "<": "triangle-left", ">": "triangle-right", "d": "diamond-tall"}
 def _psym(t): return PLOTLY_SYMBOL.get(_style(t)["marker"], "circle")
 
 def _plain(lab):
@@ -915,7 +980,7 @@ def plot_scatter_html(df, xp, yp, types, limits=False, max_magerr=None):
         meas &= ~(_finite(df, yerr_col) > max_magerr)
 
     fig = go.Figure()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         s = df[meas & (df["type"] == t)]
         if s.empty: continue
@@ -935,7 +1000,7 @@ def plot_scatter_html(df, xp, yp, types, limits=False, max_magerr=None):
     if limits and xp.get("lim"):
         ll = df[xp["lim"]].fillna(False) & _finite(df, xp["ll"]).notna() & y.notna()
         ll &= (_finite(df, xp["ll"]) >= CONSTRAINING_DAYS)
-        for t in TYPE_ORDER:
+        for t in _ordered(types):
             if t not in types: continue
             s = df[ll & (df["type"] == t)]
             if s.empty: continue
@@ -967,7 +1032,7 @@ def plot_scatter3_html(df, xp, yp, cp, types, cmap_name="viridis",
     hi = float(np.nanpercentile(cv, 98)) if vmax is None else vmax
 
     fig = go.Figure()
-    for i, t in enumerate([t for t in TYPE_ORDER if t in types]):
+    for i, t in enumerate(_ordered(types)):
         s = sub[sub["type"] == t]
         if s.empty: continue
         fig.add_trace(go.Scatter(
@@ -1002,7 +1067,7 @@ def plot_contour_html(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
     sub = df[meas]
 
     fig = go.Figure()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         s = sub[sub["type"] == t]
         if s.empty: continue
@@ -1043,10 +1108,16 @@ def plot_contour_html(df, xp, yp, types, fracs=(0.68, 0.95), bw=None,
 
 
 def plot_colortrack_html(df, types, alpha=0.2, axis="mag", normalise=None,
-                         ref_stage=0.0, morph_cut=True):
-    import plotly.graph_objects as go
+                         ref_stage=0.0, morph_cut=True, separate=False):
     if morph_cut:
         df = _colortrack_subset(df)
+    groups = [[t] for t in _ordered(types)] if separate else [_ordered(types)]
+    for grp in groups:
+        _colortrack_html_one(df, grp, alpha, axis, normalise, ref_stage)
+
+
+def _colortrack_html_one(df, types, alpha, axis, normalise, ref_stage):
+    import plotly.graph_objects as go
     prefix = "color_m" if axis == "mag" else "color_p"
     levels, cols = _stage_cols(df, prefix)
     xlab = ("r-band stage [mag from peak] (-ve rise, +ve decline)" if axis == "mag"
@@ -1056,7 +1127,7 @@ def plot_colortrack_html(df, types, alpha=0.2, axis="mag", normalise=None,
             else f"Δ(g-r) relative to stage {levels[iref]:+.1f} [mag]")
 
     fig = go.Figure()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         sub = df[df["type"] == t]
         if sub.empty: continue
@@ -1095,7 +1166,7 @@ def plot_colortrack_html(df, types, alpha=0.2, axis="mag", normalise=None,
     fig.update_layout(xaxis_title=xlab, yaxis_title=ylab, template="simple_white",
                       legend_title="type", width=950, height=720, hovermode="closest")
     ntag = f"_{normalise}norm" if normalise else ""
-    tag = _label(types[0]).replace("/", "") if len(types) == 1 else "all"
+    tag = _tag(types[0]) if len(types) == 1 else _group_tag(types)
     _write_html(fig, f"colortrack_{axis}_{tag}{ntag}")
 
 def plot_hist_html(df, xp, types, bins=25, density=False):
@@ -1107,7 +1178,7 @@ def plot_hist_html(df, xp, types, bins=25, density=False):
         print(f"no finite {xp['col']}; skipping"); return
     edges = np.histogram_bin_edges(_finite(sub, xp["col"]).dropna().values, bins=bins)
     fig = go.Figure()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         d = _finite(sub[sub["type"] == t], xp["col"]).dropna().values
         if d.size == 0: continue
@@ -1132,7 +1203,7 @@ def plot_cdf_html(df, xp, types):
     mask = (x.notna() & ~df[xp["lim"]].fillna(False)) if xp.get("lim") else x.notna()
     sub = df[mask]
     fig = go.Figure()
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if t not in types: continue
         v = np.sort(_finite(sub[sub["type"] == t], xp["col"]).dropna().values)
         if v.size < 2: continue
@@ -1157,7 +1228,7 @@ def morph_stats(df, types, plot=True):
     sub = df[df["type"].isin(types)].copy()
     sub["cls"] = sub["type"].map(lambda t: _label(t))     # merges Ic-BL?
     order = []
-    for t in TYPE_ORDER:
+    for t in _ordered(types):
         if _label(t) not in order and (sub["cls"] == _label(t)).any():
             order.append(_label(t))
 
@@ -1221,7 +1292,9 @@ def main():
     ap.add_argument("--vmax", type=float, default=None)
     ap.add_argument("--x", help="parameter for x-axis (or the quantity for hist/cdf)")
     ap.add_argument("--y", help="parameter for y-axis (scatter only)")
-    ap.add_argument("--type", nargs="+", default=None, help='type(s) or "all"')
+    ap.add_argument("--type", nargs="+", default=None,
+                    help='classes: "all" (default set), "every" (all in the file), '
+                         'or names, e.g. Ibn Icn "SN Ib-pec"')
     ap.add_argument("--limits", action="store_true")
     ap.add_argument("--bins", type=int, default=25)
     ap.add_argument("--density", action="store_true")
@@ -1231,15 +1304,17 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.12,
                     help="per-event track transparency (colortrack)")
     ap.add_argument("--separate", action="store_true",
-                    help="colortrack: one figure per class")
+                    help="colortrack / colorevol / magevol: one figure per class")
     ap.add_argument("--axis", default="mag", choices=["mag", "days"],
                     help="colortrack x-axis: luminosity stage or phase in days")
     ap.add_argument("--levels", type=float, nargs="+", default=[0.68, 0.95],
                     help="contour: fractions of events enclosed (e.g. 0.5 0.9)")
     ap.add_argument("--bw", type=float, default=None,
                     help="contour: KDE bandwidth (smaller = tighter to the points)")
-    ap.add_argument("--normalise", choices=["event", "class"], default=None,
-                    help="colortrack: remove the vertical offset (extinction test)")
+    ap.add_argument("--normalise", nargs="+", choices=["none", "event", "class"],
+                    default=None,
+                    help="colortrack / colorevol / magevol: remove the vertical offset "
+                         "(extinction test); several values -> several plots")
     ap.add_argument("--ref-stage", type=float, default=0.0,
                     help="colortrack: stage used as the zero-point when normalising")
     ap.add_argument("--no-points", action="store_true")
@@ -1252,7 +1327,7 @@ def main():
                     help="overlay event(s) from other surveys, measured by external.py; "
                          "plots go to population_plots/compare_<NAME>/")
     ap.add_argument("--html", action="store_true",
-                    help="interactive Plotly version (scatter/scatter3/contour/colortrack)")
+                    help="interactive Plotly version (scatter/scatter3/contour/hist/cdf/colortrack)")
     a = ap.parse_args()
 
     if a.list:
@@ -1260,6 +1335,11 @@ def main():
         for k, v in PARAMS.items():
             tag = " [mag]" if v["is_mag"] else (" [has limits]" if v.get("lim") else "")
             print(f"  {k:22s} {v['label']}{tag}")
+        if os.path.exists(CSV):
+            counts = pd.read_csv(CSV, usecols=["type"])["type"].value_counts()
+            print("\nClasses in the file (--type; * = in the default 'all' set):")
+            for t in _ordered(list(counts.index.astype(str))):
+                print(f"  {'*' if t in TYPE_ORDER else ' '} {t:14s} {counts[t]:4d}")
         return
 
     if not a.kind:
@@ -1267,7 +1347,9 @@ def main():
 
     df = _load()
     df = _apply_exclusions(df, extra=a.exclude)
-    types = _types_arg(a.type)
+    types = _types_arg(a.type, df)
+    print(f"classes: {', '.join(_label(t) for t in _ordered(types))}")
+    norms = list(dict.fromkeys(None if m == "none" else m for m in (a.normalise or ["none"])))
     if a.compare:
         COMPARE = _load_compare(a.compare)
         OUTDIR = os.path.join(OUTDIR, "compare_" + "_".join(a.compare))
@@ -1278,25 +1360,23 @@ def main():
         morph_stats(df, types)
         return
 
-    if a.kind == "colorevol":
-        for t in types:
-            plot_colorevol(df, t, cmap_name=a.cmap)
+    if a.kind in ("colorevol", "magevol"):
+        for nm in norms:
+            plot_scan(df, types, axis="days" if a.kind == "colorevol" else "mag",
+                      normalise=nm, ref_stage=a.ref_stage, separate=a.separate,
+                      cmap_name=a.cmap)
         return
-    
-    if a.kind == "magevol":
-        for t in types:
-            plot_magevol(df, t, cmap_name=a.cmap)
-        return
-    
+
     if a.kind == "colortrack":
-        if a.html:
-            plot_colortrack_html(df, types, alpha=max(a.alpha, 0.15), axis=a.axis,
-                                 normalise=a.normalise, ref_stage=a.ref_stage,
-                                 morph_cut=not a.no_morph_cut)
-        else:
-            plot_colortrack(df, types, alpha=a.alpha, separate=a.separate,
-                            axis=a.axis, normalise=a.normalise,
-                            ref_stage=a.ref_stage, morph_cut=not a.no_morph_cut)
+        for nm in norms:
+            if a.html:
+                plot_colortrack_html(df, types, alpha=max(a.alpha, 0.15), axis=a.axis,
+                                     normalise=nm, ref_stage=a.ref_stage,
+                                     morph_cut=not a.no_morph_cut, separate=a.separate)
+            else:
+                plot_colortrack(df, types, alpha=a.alpha, separate=a.separate,
+                                axis=a.axis, normalise=nm,
+                                ref_stage=a.ref_stage, morph_cut=not a.no_morph_cut)
         return
     
     if not a.x:
